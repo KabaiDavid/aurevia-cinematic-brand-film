@@ -52,6 +52,8 @@ def fr(t):
 
 # ---------------------------------------------------------------- the conform
 # Master shots → rendered layer. All of S03 is one render whose frame 0 is 09:00.
+# slip_frames: the shot shows its render that many frames later in the render's own time
+# (S04-B: so that the line of light, which ramps up from zero on the hit, is lit on the hit).
 RENDER_OF = {'S01-02': ('S0102', 'cg'), 'S04-A': ('S04A', 'cg'), 'S04-B': ('S04B', 'cg'), 'S05': (None, 'black')}
 S03_START = min(s['start'] for s in TL['shots'] if s['id'].startswith('S03'))
 MASTER = []
@@ -60,7 +62,7 @@ for s in TL['shots']:
         name, kind, origin = 'S03', 'web', S03_START
     else:
         (name, kind), origin = RENDER_OF[s['id']], s['start']
-    MASTER.append((fr(s['start']), fr(s['end']), name, kind, fr(origin)))
+    MASTER.append((fr(s['start']), fr(s['end']), name, kind, fr(origin) - s.get('slip_frames', 0)))
 
 
 def master_source(mf):

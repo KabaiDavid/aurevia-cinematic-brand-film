@@ -120,7 +120,8 @@
    "src": "cg_aperture",
    "start": 20.0,
    "end": 24.0,
-   "note": "The two monumental blades; the line of light ignites between them at 21.5."
+   "note": "The two monumental blades; the line of light ignites between them at 21.5. The CG light ramps up from zero at 21.5, so the plate is slipped one frame: its first lit frame lands on the 21.5 hit (frame 516).",
+   "slip_frames": 1
   },
   {
    "id": "S05",
