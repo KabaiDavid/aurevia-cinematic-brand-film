@@ -153,11 +153,12 @@
   window.render = (t, mode) => {
     // ── supers ──
     for (const { el, spans, glint, cue: c } of Object.values(BLOCKS)) {
-      const on = mode === 'supers' && t >= c.in - 0.001 && t < c.out + 0.45;
+      // a cue with cut: true leaves on a hard cut (with the picture): no exit animation
+      const on = mode === 'supers' && t >= c.in - 0.001 && t < c.out + (c.cut ? -0.001 : 0.45);
       el.style.visibility = on ? 'visible' : 'hidden';
       if (glint) glint.style.visibility = on ? 'visible' : 'hidden';
       if (!on) continue;
-      const out = INOUT(prog(t, c.out, 0.42));
+      const out = c.cut ? 0 : INOUT(prog(t, c.out, 0.42));
       el.style.opacity = String(1 - out);
       el.style.transform = `translate3d(0, ${-14 * out}px, 0)`;
       el.style.filter = out > 0 ? `blur(${(out * 7).toFixed(2)}px) drop-shadow(0 0 26px rgba(0,0,0,0.55))` : '';

@@ -50,7 +50,7 @@ const light = Object.keys(LIGHT_JSON).map(Number).sort((a, b) => a - b)
 
 function visible(mode, t) {
   if (mode === 'logo') return t >= SRC.logo.line_draw[0] - 0.001;
-  return cues.some((c) => t >= c.in - 0.001 && t < c.out + 0.45);
+  return cues.some((c) => t >= c.in - 0.001 && t < c.out + (c.cut ? -0.001 : 0.45));
 }
 
 (async () => {

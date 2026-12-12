@@ -48,7 +48,7 @@ The story is the brand line itself: *we don't follow the future, we build it.* T
 ## 4. Typography
 
 * **Faces:** Mona Sans (wide, 125 %) for statements, Martian Mono for small technical labels. Both are the brand's own.
-* **Treatment:** all caps, generous tracking, platinum `#e7e9ec`, chrome gradient on the hero line ("WE BUILD IT."). The logo keeps its own flat platinum and titanium. Text enters by *light*: a sweep or line reveal, with tracking settling and blur resolving to sharp. It exits on a short tracking-and-fade. No bouncing, no typewriter.
+* **Treatment:** all caps, generous tracking, platinum `#e7e9ec`, chrome gradient on the hero line ("WE BUILD IT."). The logo keeps its own flat platinum and titanium. Text enters by *light*: a sweep or line reveal, with tracking settling and blur resolving to sharp. It exits on a short tracking-and-fade, except `WE BUILD IT.`, which goes with the picture on the hard cut to black. No bouncing, no typewriter.
 * **Copy (exactly as briefed; spelling verified):**
   `NOTHING GREAT BEGINS ORDINARY.` · `VISION. PRECISION. INNOVATION.` · `WE CREATE DIGITAL EXPERIENCES.` · `WE DON'T FOLLOW THE FUTURE.` · `WE BUILD IT.` · `DIGITAL, REDEFINED.`
   The apostrophe in DON'T is the typographic ’ (U+2019).
@@ -83,7 +83,7 @@ Real AUREVIA work only, captured frame by frame from the live sites (desktop 144
 
 ### S04 — THE IMPACT · 00:16–00:24
 * **A (16.0–20.0):** a nave of leaning obsidian blades forming A-shaped arches. Narrow skylights drop subtle silver beams, and the mirror floor carries every reflection. The camera glides fast and low down the nave. Type: `WE DON'T FOLLOW / THE FUTURE.` (16.6–19.85 s).
-* **B (20.0–24.0):** the two monumental blades: one tall, leaning right; one shorter, leaning left, its top cut parallel to the first so they never touch. This is the mark's geometry at monumental scale. A crane rises slowly. **21.5 s:** the line of light ignites between them on the biggest hit of the score. Type: `WE BUILD IT.` in chrome (21.5–23.85 s). The light swells, then a **hard cut to black at 24.0 s**.
+* **B (20.0–24.0):** the two monumental blades: one tall, leaning right; one shorter, leaning left, its top cut parallel to the first so they never touch. This is the mark's geometry at monumental scale. A crane rises slowly. **21.5 s:** the line of light ignites between them on the biggest hit of the score. Type: `WE BUILD IT.` in chrome from 21.5 s, held until the cut. The light swells, then a **hard cut to black at 24.0 s** takes picture, type and music together.
 * **Sound:** a powerful orchestral and electronic crescendo with braams, low drums and a string ostinato, stopping dead at 24.0 s.
 
 ### S05 — THE BRAND REVEAL · 00:24–00:30
