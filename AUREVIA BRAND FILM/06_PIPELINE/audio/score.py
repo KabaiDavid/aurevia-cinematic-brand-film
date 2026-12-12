@@ -717,7 +717,7 @@ def arrange_cutdown():
     M.dry += arp.render() * duck(arp.n, kicks) + bassb.render() * duck(bassb.n, kicks, 0.7, 0.1)
     for k, t_ in enumerate(bars(4.5, 7.5, 0.125)):
         Dr.add(t_, hat(False), 0.065 * [0.5, 0.22, 0.85, 0.22][k % 4], 0.3, room=0.25)
-    for t_ in (6.5, 7.0):
+    for t_ in (C['s03_cut'], 6.5, 7.0):
         S.add(t_ - 0.12, whoosh(0.3, 900, 6500, -0.4, 0.4), 0.09)
         S.add(t_, tick(), 0.10, room=0.4)
     for k, t_ in enumerate(bars(7.0, 7.5, 1 / 16)):

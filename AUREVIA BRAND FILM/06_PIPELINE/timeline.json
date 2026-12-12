@@ -49,7 +49,7 @@
    "src": "cg_monolith",
    "start": 0.0,
    "end": 9.0,
-   "note": "One continuous camera move: darkness, the monolith, the louvre opens, the camera flies through the light."
+   "note": "One continuous camera move: darkness; the obsidian monolith, its louvred face crossed by a travelling line of light; on the 4.0 s hit the two halves part and the camera passes through the canyon between them into light."
   },
   {
    "id": "S03-A",
@@ -57,7 +57,8 @@
    "project": "aurevia",
    "device": "desktop",
    "start": 9.0,
-   "end": 11.0
+   "end": 11.0,
+   "note": "AUREVIA's own site, scrolling from the hero to Selected Work. No super here: the site's headline speaks; T3 arrives with the client work at 11.2."
   },
   {
    "id": "S03-B",
@@ -175,8 +176,8 @@
     "WE CREATE",
     "DIGITAL EXPERIENCES."
    ],
-   "in": 9.5,
-   "out": 13.8,
+   "in": 11.2,
+   "out": 15.45,
    "style": "statement"
   },
   {
@@ -268,33 +269,40 @@
    {
     "id": "C3",
     "start": 4.5,
-    "end": 6.5,
+    "end": 5.5,
     "src": "S03",
     "master_in": 9.0
    },
    {
     "id": "C4",
+    "start": 5.5,
+    "end": 6.5,
+    "src": "S03",
+    "master_in": 11.0
+   },
+   {
+    "id": "C5",
     "start": 6.5,
     "end": 7.5,
     "src": "S03",
     "master_in": 14.0
    },
    {
-    "id": "C5",
+    "id": "C6",
     "start": 7.5,
     "end": 9.5,
     "src": "S04-A",
     "master_in": 16.0
    },
    {
-    "id": "C6",
+    "id": "C7",
     "start": 9.5,
     "end": 11.5,
     "src": "S04-B",
     "master_in": 21.0
    },
    {
-    "id": "C7",
+    "id": "C8",
     "start": 11.5,
     "end": 15.0,
     "src": "S05",
@@ -319,8 +327,8 @@
      "WE CREATE",
      "DIGITAL EXPERIENCES."
     ],
-    "in": 4.6,
-    "out": 7.05,
+    "in": 5.55,
+    "out": 7.08,
     "style": "statement"
    },
    {
@@ -379,6 +387,7 @@
    "open": 0.0,
    "s02_hit": 2.5,
    "s03_downbeat": 4.5,
+   "s03_cut": 5.5,
    "montage": 6.5,
    "s04_hit": 7.5,
    "aperture": 9.5,
