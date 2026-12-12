@@ -36,7 +36,7 @@ These prompts are here for an **alternate take** of the CG plates, if you later 
 
 ### S04-B — THE IMPACT · THE MARK · 00:20–00:24 (96 frames)
 **Prompt:** Two monumental blades of polished obsidian stand on a black mirror floor: one 67 metres tall leaning to the right, one shorter leaning to the left with its top cut parallel to the first, so they never touch. Between them is a narrow empty gap. The camera cranes up slowly and swings round to a frontal view. Then a single line of cold white light draws itself horizontally across the gap between the blades, left to right, joining them like a crossbar, and swells brighter and brighter. End on the swelling light.
-**Start frame:** `S04_THE_IMPACT_mark_f0520.jpg`. The light should ignite 1.5 s into the clip (21.5 s film time), on the score's biggest hit.
+**Start frame:** `S04_THE_IMPACT_mark_before_light_f0508.jpg`. The light should ignite 1.5 s into the clip (21.5 s film time), on the score's biggest hit.
 **Duration:** 4 s. The film hard-cuts to black at 24.0 s, so the end of the clip is not used.
 
 ### S05 — THE BRAND REVEAL
@@ -46,5 +46,6 @@ These prompts are here for an **alternate take** of the CG plates, if you later 
 
 ### Swapping a generated plate into the edit
 1. Export the clip as a PNG sequence named `f0000.png`, `f0001.png`, … at 24 fps.
-2. Put it in `06_PIPELINE/work/render/<shot>/` in place of the rendered plate: `S0102` (216 frames for S01+S02), `S04A` (96) or `S04B` (96). Keep the frame count; trim or retime the clip if needed.
+2. Put it in `06_PIPELINE/work/render/<shot>/` in place of the rendered plate: `S0102` (216 frames for S01+S02), `S04A` (96) or `S04B` (96 or more). Keep the frame count; trim or retime the clip if needed.
+   For S04-B, the line of light must be lit on film frame 516 (21.5 s, the score's biggest hit). The edit shows plate frame *k* + `slip_frames` at film frame 480 + *k* (`timeline.json`, shot S04-B). The rendered plate's light is first lit on its frame 37, so its slip is 1. For a generated clip whose light is first lit on clip frame *g*, set `slip_frames` to *g* − 36 and supply frames up to 95 + `slip_frames`.
 3. Run `python3 06_PIPELINE/edit/finish.py all`. The finish upscales the plate, grades it with the rest of the film, composites the real type and logo, and re-encodes every deliverable. The S01 super is revealed by the rendered line of light (`work/s01_light_line.json`). With a generated S01, check that its line passes the text at about the same moment, or re-time T1 in `timeline.json`.
