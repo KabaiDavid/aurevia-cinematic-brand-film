@@ -20,6 +20,10 @@ usage: python3 finish.py [master|cutdown|all] [preview=f,f,...] [stills]
   preview=  writes finished JPG stills of those frames to work/finish_preview/<version>/
             instead of encoding (with type; add 'textless' for the clean picture).
   stills    writes the textless key stills to 03_SCENE_ASSETS/stills/.
+  layers    writes the type and logo layers to 03_SCENE_ASSETS/type_layers/: VP9 WebM
+            with alpha (supers on the 30 s timeline; the logo reveal from 24.0 s) and
+            full-resolution transparent PNGs of each super and of the final lockup.
+  plates    cuts the textless master into per-scene clips in 03_SCENE_ASSETS/plates/.
 """
 import json
 import os
@@ -289,11 +293,76 @@ STILLS = [  # master frame, file name (textless)
 ]
 
 
+LAYER_STILLS = [  # (layer, master frame, file name): each super fully on screen
+    ('supers', 70, 'T1_NOTHING_GREAT_BEGINS_ORDINARY'), ('supers', 168, 'T2_VISION_PRECISION_INNOVATION'),
+    ('supers', 320, 'T3_WE_CREATE_DIGITAL_EXPERIENCES'), ('supers', 450, 'T4a_WE_DONT_FOLLOW_THE_FUTURE'),
+    ('supers', 545, 'T4b_WE_BUILD_IT'), ('supers', 700, 'T5_DIGITAL_REDEFINED'),
+]
+PLATES = [  # (first, last+1 master frame, name)
+    (0, fr(9.0), 'S01-S02_THE_DARKNESS_THE_CREATION'), (fr(9.0), fr(16.0), 'S03_THE_DIGITAL_WORLD'),
+    (fr(16.0), fr(20.0), 'S04A_THE_IMPACT_NAVE'), (fr(20.0), fr(24.0), 'S04B_THE_IMPACT_MARK'),
+    (fr(24.0), fr(30.0), 'S05_THE_BRAND_REVEAL_logo'),
+]
+
+
+def rgba_frame(layer, f):
+    p = os.path.join(WORK, 'type', layer, f'f{f:04d}.png')
+    if not os.path.exists(p):
+        return np.zeros((H, W, 4), np.uint8)
+    return cv2.cvtColor(cv2.imread(p, cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA)
+
+
+def webm_alpha(path, frames):
+    cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba',
+           '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p',
+           '-crf', '18', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '3',
+           '-auto-alt-ref', '0', path]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for img in frames:
+        p.stdin.write(img.tobytes())
+    p.stdin.close()
+    if p.wait() != 0:
+        raise RuntimeError('VP9 encode failed: ' + path)
+    print('wrote', path, flush=True)
+
+
+def layers():
+    out = os.path.join(ROOT, '03_SCENE_ASSETS', 'type_layers')
+    os.makedirs(out, exist_ok=True)
+    for layer, f, name in LAYER_STILLS:
+        cv2.imwrite(os.path.join(out, f'{name}_2160x3840.png'), cv2.cvtColor(rgba_frame(layer, f), cv2.COLOR_RGBA2BGRA))
+    lock = cv2.imread(os.path.join(WORK, 'type', 'lockup_final.png'), cv2.IMREAD_UNCHANGED)
+    cv2.imwrite(os.path.join(out, 'AUREVIA_lockup_final_2160x3840.png'), lock)
+    webm_alpha(os.path.join(out, f'{NAME}_30s_SUPERS_2160x3840_alpha.webm'),
+               (rgba_frame('supers', f) for f in range(VERSIONS['master']['frames'])))
+    webm_alpha(os.path.join(out, f'{NAME}_LOGO_REVEAL_from_24s_2160x3840_alpha.webm'),
+               (rgba_frame('logo', f) for f in range(fr(24.0), VERSIONS['master']['frames'])))
+
+
+def plates():
+    out = os.path.join(ROOT, '03_SCENE_ASSETS', 'plates')
+    os.makedirs(out, exist_ok=True)
+    src = os.path.join(EXPORTS, VERSIONS['master']['outputs']['textless'])
+    for a, b, name in PLATES:
+        dst = os.path.join(out, f'{name}_textless_2160x3840_H265.mp4')
+        subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', src,
+                        '-vf', f'trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS', '-an',
+                        '-c:v', 'libx265', '-preset', 'medium', '-pix_fmt', 'yuv420p10le', '-profile:v', 'main10',
+                        '-x265-params', 'crf=19:colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited:log-level=error',
+                        '-tag:v', 'hvc1', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+                        '-color_range', 'tv', '-movflags', '+faststart', dst], check=True)
+        print('wrote', dst, flush=True)
+
+
 def main():
     args = sys.argv[1:]
     which = next((a for a in args if a in ('master', 'cutdown', 'all')), 'all')
     versions = ['master', 'cutdown'] if which == 'all' else [which]
     prev = next((a[8:] for a in args if a.startswith('preview=')), None)
+    if 'layers' in args:
+        return layers()
+    if 'plates' in args:
+        return plates()
     if 'stills' in args:
         out = os.path.join(ROOT, '03_SCENE_ASSETS', 'stills')
         os.makedirs(out, exist_ok=True)

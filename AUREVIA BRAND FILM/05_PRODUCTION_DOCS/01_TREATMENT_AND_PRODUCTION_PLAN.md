@@ -28,7 +28,7 @@ Prompts for an AI-generated alternate take of each CG scene are in `02_AI_GENERA
 AUREVIA's mark is two machined blades held together by a single line of light. Its website opens with an aperture of machined blades and a line of light. So the film doesn't borrow a generic sci-fi world. Its architecture is built from the brand's own geometry:
 
 * **S01.** One monumental obsidian blade in darkness. A line of light finds it.
-* **S02.** The blade is revealed to be a precision louvre. It opens like the site's aperture and turns from obsidian to chrome.
+* **S02.** The monolith is revealed to be two machined halves. On the hit they part like the site's aperture, and the camera passes through the polished canyon between them into light.
 * **S03.** Through the light, into the work: AUREVIA's real digital experiences.
 * **S04.** A nave of leaning blades, then two monumental blades. The line of light ignites between them, and the viewer has just watched the mark being built at architectural scale.
 * **S05.** Black. Silence. The real logo, exactly as AUREVIA defines it.
@@ -58,26 +58,26 @@ The story is the brand line itself: *we don't follow the future, we build it.* T
 Timings are locked in `06_PIPELINE/timeline.json` (24 fps; 720 frames).
 
 ### S01 — THE DARKNESS · 00:00–00:04
-* **Visual:** total black. At 0.25 s a hairline of cold-white light ignites at the top edge of a monumental obsidian monolith (≈40 m tall in scene scale). The light is the reflection of a thin strip light sweeping down the polished face, so it travels down the monolith as a precise horizontal line. Hairline seams and chamfered edges glint as it passes. A mirror-still black floor doubles everything.
-* **Camera:** 35 mm, 1.6 m above the floor, about 30 m out. An exact, slow dolly forward with a slight tilt up. It holds scale and doesn't drift.
+* **Visual:** total black. At 0.25 s a hairline of cold-white light ignites at the top edge of a monumental obsidian monolith (42 m tall in scene scale, its face a louvre of twelve machined blades). The light is the reflection of a thin strip light sweeping down the polished face, so it travels down the monolith as a precise horizontal line. Hairline seams and chamfered edges glint as it passes. A mirror-still black floor doubles everything.
+* **Camera:** 30 mm, level, framed with architectural lens shift so verticals stay parallel. An exact, slow dolly forward. It holds scale and doesn't drift.
 * **Hook (first 2 s):** the ignition flash on the top chamfer, the line falling across 40 m of black glass, and a sub-bass bloom with a metallic ring.
 * **Type:** `NOTHING GREAT / BEGINS ORDINARY.` is revealed by the passing light line (in 1.05 s, out 3.6 s).
 * **Sound:** deep atmospheric bass, metallic resonance at the ignition, air.
 
 ### S02 — THE CREATION · 00:04–00:09 (continuous with S01)
-* **Visual:** on the 4.0 s hit, a vertical seam of light splits the face. The monolith's front is a louvre of thin machined blades, black on the front and brushed chrome on the back. They rotate open in a wave from the centre outward, like the aperture on AUREVIA's site. Cold light pours through the gaps in vertical slices. A slow ripple crosses the liquid-metal floor and bends the reflections.
-* **Camera:** the dolly accelerates and aligns with the central gap, then threads between two rotating blades into the light.
-* **Type:** `VISION.` (4.75 s) · `PRECISION.` (5.5 s) · `INNOVATION.` (6.25 s), stacked, each on a metallic hit, out at 8.0 s.
-* **Transition:** the camera emerges into luminous white at 8.7 s. The white resolves into the first website at 9.0 s.
+* **Visual:** at 3.86 s the centre seam cracks and the hall's light escapes. On the 4.0 s hit the two halves of the monolith part (2.8 s, on the website's own cinematic ease), like the aperture on AUREVIA's site. A slow ripple crosses the liquid-metal floor and bends the reflections.
+* **Camera:** the dolly accelerates, aligns with the widening gap and passes through the polished obsidian canyon between the halves into a hall of light.
+* **Type:** `VISION.` (4.75 s) · `PRECISION.` (5.5 s) · `INNOVATION.` (6.25 s), stacked, each on a metallic hit, out together at 7.4 s.
+* **Transition:** the hall floods white from 8.4 s (in the render itself, not a dissolve). The first website resolves out of that white at 9.0 s.
 * **Sound:** gradual cinematic tension: rising strings and synth, ticking metal, a low braam on 4.0 s, and a riser into 9.0 s.
 
 ### S03 — THE DIGITAL WORLD · 00:09–00:16
 Real AUREVIA work only, captured frame by frame from the live sites (desktop 1440 px wide at 2×, mobile 390 px wide at 3×), with deterministic smooth scrolling.
-* **A (9.0–11.0):** AUREVIA's own site, hero with the live 3D aperture, on a floating obsidian-and-chrome display. A slow push-in carries the chrome blades of S02 straight into the website's own chrome blades.
+* **A (9.0–11.0):** AUREVIA's own site, hero with the live 3D aperture, on a floating obsidian-and-chrome display, scrolling from the hero down to *Selected Work*, which hands over to the client work. No super here: the site's own headline is on screen, and a second "WE CREATE …" line would compete with it.
 * **B (11.0–12.5):** Havana Rumba (website rebuild), mobile, smooth scroll, phone slowly yawing.
 * **C (12.5–14.0):** Seviche (website redesign), desktop and mobile together to show responsiveness.
 * **D (14.0–16.0):** on the beat, every 0.5 s: Molly Malone's · Garage on Market · Varanese · Wild Swann, each a close, moving detail.
-* **Type:** `WE CREATE / DIGITAL EXPERIENCES.` (9.5–13.8 s), placed clear of the screens.
+* **Type:** `WE CREATE / DIGITAL EXPERIENCES.` (11.2–15.45 s), arriving with the client work and holding over the montage, placed clear of the screens.
 * **Rule:** no client names in the typography and no claims beyond what AUREVIA's own site states. The screens show the work.
 * **Sound:** a rhythmic electronic pulse at 120 BPM, with cuts on the beat.
 
@@ -95,12 +95,14 @@ Real AUREVIA work only, captured frame by frame from the live sites (desktop 144
 
 | Stage | Tool | Output |
 | --- | --- | --- |
-| CG scenes S01–S02, S04 | Blender 5.3 / Cycles (CPU, path traced, OIDN denoise, 180° motion blur) | 1080×1920 16-bit PNG sequences + depth passes |
-| Web captures | Playwright + Chromium, virtual clock (rAF, timers, CSS/WAAPI and video all driven frame by frame) | 2880×1800 desktop and 1170×2532 mobile frame sequences |
-| S03 showcase | Three.js in Chromium (physically based materials, area lights), rendered frame by frame | 2160×3840 frames |
-| Type + logo | HTML/CSS in Chromium with the brand fonts, rendered frame by frame with transparency | 2160×3840 alpha layers |
-| Score + sound design | Python (NumPy/SciPy) synthesis, convolution reverb, bus processing; ffmpeg EBU R128 loudness | 48 kHz / 24-bit mix + stems |
-| Edit, grade, finishing | ffmpeg (upscale, bloom, grain, vignette, composite) | 2160×3840 master, 1080×1920 Reels export, textless, 15 s cutdown |
+| CG scenes S01–S02, S04 | Blender 5.3 / Cycles (CPU, path traced, OIDN denoise, 180° motion blur), `blender/render_plates.sh` | 16-bit PNG sequences: 1080×1920 (S04-A 900×1600), upscaled in the finish |
+| Web captures | Playwright + Chromium, virtual clock (rAF, timers, CSS/WAAPI and video all driven frame by frame); 4 shutter samples per frame (180° at 24 fps), averaged in linear light, then a scroll-aware smear of exactly one sample step on the scrolling layer only | 2880×1800 desktop and 1170×2532 mobile 24 fps sequences |
+| S03 showcase | HTML/CSS 3D in Chromium: floating displays with chrome edges, glare and floor reflections; camera moves eased per frame | 2160×3840 frames |
+| Type + logo | HTML/CSS in Chromium with the brand fonts, rendered frame by frame with transparency (master and cutdown timings) | 2160×3840 alpha layers |
+| Score + sound design | Python (NumPy/SciPy) synthesis, convolution reverb, bus processing, BS.1770-4 loudness and true-peak limiting | 48 kHz / 24-bit mixes + 32-bit float stems |
+| Edit, grade, finishing | `edit/finish.py`: OpenCV/NumPy (Lanczos upscale, bloom in linear light, shoulder, vignette, grain, type composite) piped into ffmpeg (x265 10-bit, x264) | 2160×3840 master, textless, 1080×1920 Reels export, 15 s cutdown |
+
+**Two capture problems solved on the way.** (1) The software GPU in the capture browser (SwiftShader) produces NaN pixels at the centre of the website's 3D lens, and the site's bloom spreads them into fully black frames. `capture.js` patches every WebGL fragment shader so non-finite outputs are clamped before they reach the bloom. It changes nothing on frames that were already valid. (2) Four discrete shutter samples still showed four stacked copies of text during fast scrolls. `blend24.py` measures the scroll step from the images and smears the scrolling layer by exactly that step, turning the copies into one continuous blur. Fixed elements (sticky headers, buttons) are detected by motion compensation and stay sharp.
 
 ## 7. Deliverables
 
