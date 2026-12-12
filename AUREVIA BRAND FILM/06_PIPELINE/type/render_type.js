@@ -25,7 +25,7 @@ const FARG = (process.argv.find((x) => x.startsWith('frames=')) || '').slice(7);
 const FRAMES = !FARG ? null : FARG.includes('-')
   ? (([r, st]) => { const [a, b] = r.split('-').map(Number); const o = []; for (let f = a; f <= b; f += Number(st || 1)) o.push(f); return o; })(FARG.split(':'))
   : FARG.split(',').map(Number);
-const OUTROOT = path.join(PIPE, 'work', 'type');
+const OUTROOT = process.env.TYPE_OUT || path.join(PIPE, 'work', 'type');   // TYPE_OUT: render elsewhere, e.g. to swap in later
 const FPS = TL.fps, NF = Math.round(SRC.duration * TL.fps);
 
 // Layout, in CSS px of the 1080×1920 frame (rendered at 2× = 2160×3840).

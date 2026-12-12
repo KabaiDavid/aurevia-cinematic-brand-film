@@ -194,7 +194,8 @@
     const gr = g.querySelector('rect');
     gr.style.transformBox = 'fill-box'; gr.style.transformOrigin = '0% 50%';
     gr.style.transform = `scaleX(${pl.toFixed(4)})`;
-    const glowAmt = 0.85 * pl * (1 - 0.75 * prog(t, L.line_draw[1], 0.9));
+    // the glow belongs to the ignition only: it is gone before the lockup settles, so the held logo is exact
+    const glowAmt = 0.85 * pl * (1 - INOUT(prog(t, L.line_draw[1], 1.2)));
     g.style.opacity = String(glowAmt);
     g.style.filter = 'blur(1.1px)';
     // 2 · the blades resolve around it

@@ -288,7 +288,7 @@ def encode(version):
 STILLS = [  # master frame, file name (textless)
     (60, 'S01_THE_DARKNESS_monolith'), (150, 'S02_THE_CREATION_halves_part'),
     (205, 'S02_THE_CREATION_hall_of_light'), (226, 'S03_AUREVIA_site'), (290, 'S03_havana_rumba'),
-    (320, 'S03_seviche_duo'), (420, 'S04_THE_IMPACT_nave'), (520, 'S04_THE_IMPACT_mark'),
+    (320, 'S03_seviche_duo'), (420, 'S04_THE_IMPACT_nave'), (508, 'S04_THE_IMPACT_mark_before_light'),
     (560, 'S04_THE_IMPACT_line_of_light'), (700, 'S05_THE_BRAND_REVEAL_end_card'),
 ]
 

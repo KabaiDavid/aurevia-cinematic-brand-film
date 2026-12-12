@@ -48,7 +48,7 @@ The story is the brand line itself: *we don't follow the future, we build it.* T
 ## 4. Typography
 
 * **Faces:** Mona Sans (wide, 125 %) for statements, Martian Mono for small technical labels. Both are the brand's own.
-* **Treatment:** all caps, generous tracking, platinum `#e7e9ec`, chrome gradient on the two hero moments ("WE BUILD IT." and the logo wordmark). Text enters by *light*: a sweep or line reveal, with tracking settling and blur resolving to sharp. It exits on a short tracking-and-fade. No bouncing, no typewriter.
+* **Treatment:** all caps, generous tracking, platinum `#e7e9ec`, chrome gradient on the hero line ("WE BUILD IT."). The logo keeps its own flat platinum and titanium. Text enters by *light*: a sweep or line reveal, with tracking settling and blur resolving to sharp. It exits on a short tracking-and-fade. No bouncing, no typewriter.
 * **Copy (exactly as briefed; spelling verified):**
   `NOTHING GREAT BEGINS ORDINARY.` · `VISION. PRECISION. INNOVATION.` · `WE CREATE DIGITAL EXPERIENCES.` · `WE DON'T FOLLOW THE FUTURE.` · `WE BUILD IT.` · `DIGITAL, REDEFINED.`
   The apostrophe in DON'T is the typographic ’ (U+2019).
@@ -88,7 +88,7 @@ Real AUREVIA work only, captured frame by frame from the live sites (desktop 144
 
 ### S05 — THE BRAND REVEAL · 00:24–00:30
 * **Visual:** complete black and silence (24.0–24.5 s). The logo's line of light draws itself (24.5 s), then the two blades of the mark resolve (24.8 s), the wordmark settles in (25.2 s) and DEVELOPMENT TECHNOLOGIES follows (25.6 s). `DIGITAL, REDEFINED.` appears beneath (26.4 s). A silver reflection sweeps across the logo (27.55 s). Held to the last frame, with the full composition on screen for about 3 seconds.
-* **Logo:** the exact SVG paths and font settings from AUREVIA's code, including the blue line of light, scaled uniformly. It isn't redrawn, re-spaced or recoloured.
+* **Logo:** the exact SVG paths and font settings from AUREVIA's code, including the blue line of light, scaled uniformly. It isn't redrawn, re-spaced or recoloured. The soft glow that accompanies the line's ignition fades out before the lockup settles, so the held frame is the logo exactly as the website draws it (checked pixel for pixel against the website's own component: see `03_QC_REPORT.md`).
 * **Sound:** silence, then the AUREVIA brand sound: a deep boom with a struck metallic chord whose tail resolves to the end.
 
 ## 6. Production pipeline (all in `06_PIPELINE/`)
