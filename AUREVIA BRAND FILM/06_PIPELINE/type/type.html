@@ -1,0 +1,237 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AUREVIA — BEYOND DIGITAL. type and logo layers</title>
+<style>
+  /* Supers and the end logo for the film, rendered as transparent 2160×3840 layers.
+     Fonts: the brand's own (Mona Sans, Martian Mono; OFL). Logo: the exact SVG
+     paths and lockup CSS from aurevia-website (Logo.tsx / Logo.module.css). */
+  @font-face { font-family: 'Mona Sans'; src: url('../../04_BRAND_ASSETS/fonts/MonaSans-Variable-latin.woff2') format('woff2');
+               font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+  @font-face { font-family: 'Martian Mono'; src: url('../../04_BRAND_ASSETS/fonts/MartianMono-Variable-latin.woff2') format('woff2');
+               font-weight: 100 800; font-stretch: 75% 112.5%; font-display: block; }
+  :root { --platinum: #e7e9ec; --titanium: #8a919b; --silver: #b6bcc4; --white: #f6f7f8; --blue: #3b7bff; --blue-hi: #8fb3ff;
+          --chrome: linear-gradient(180deg, #fdfdfe 0%, #d9dde2 30%, #8d949e 49%, #5d646e 52%, #b9bfc7 72%, #eef0f3 100%);
+          --font-sans: 'Mona Sans', sans-serif; --font-mono: 'Martian Mono', monospace; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body.bg { background: #050608; }            /* for previews only */
+  .layer { position: absolute; inset: 0; }
+  .block { position: absolute; left: 0; right: 0; text-align: center; visibility: hidden;
+           filter: drop-shadow(0 0 26px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); }
+  .ln { display: block; overflow: hidden; padding: 0.10em 0 0.14em; }
+  .ln > span { display: inline-block; will-change: transform, opacity, filter; }
+  .statement .ln > span { font-family: var(--font-sans); font-weight: 620; font-stretch: 116%; font-size: var(--fs, 60px);
+           line-height: 1.04; letter-spacing: 0.05em; margin-right: -0.05em;
+           background: linear-gradient(180deg, #ffffff 0%, #eef0f3 55%, #c3c8cf 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .triad .ln > span { font-family: var(--font-sans); font-weight: 560; font-stretch: 125%; font-size: 44px; line-height: 1.0;
+           letter-spacing: 0.18em; margin-right: -0.18em; color: var(--white); }
+  .hero .ln > span { font-family: var(--font-sans); font-weight: 780; font-stretch: 125%; font-size: 108px; line-height: 1.0;
+           letter-spacing: 0.005em; margin-right: -0.005em;
+           background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .endline .ln > span { font-family: var(--font-sans); font-weight: 520; font-stretch: 125%; font-size: 34px; line-height: 1.0;
+           letter-spacing: 0.26em; margin-right: -0.26em; color: var(--platinum); }
+  .glint { filter: blur(5px) brightness(2.2); opacity: 0; }
+
+  /* ── the logo, exactly as Logo.module.css, zoomed as one unit ── */
+  #lockupWrap { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; visibility: hidden; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--platinum); }
+  .mark { width: 28px; height: 28px; flex: none; position: relative; }
+  .mark svg { position: absolute; inset: 0; width: 28px; height: 28px; overflow: visible; }
+  .words { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+  .word { font-family: var(--font-sans); font-stretch: 125%; font-weight: 720; font-size: 15px; letter-spacing: 0.2em; margin-right: -0.2em; }
+  .sub { font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--titanium); }
+  .clip { display: block; overflow: hidden; }
+  .clip > span { display: inline-block; }
+  /* the sheen: a narrow tilted specular band, masked by the lockup's own pixels,
+     plus a soft bloom of the same band so the pass reads on near-white letters */
+  .sheenMask { position: absolute; inset: 0; -webkit-mask-size: 1080px 1920px; -webkit-mask-repeat: no-repeat; }
+  #sheenGlow { position: absolute; inset: 0; visibility: hidden; filter: blur(10px); mix-blend-mode: plus-lighter; }
+  #sheen { visibility: hidden; mix-blend-mode: plus-lighter; }
+  .band { position: absolute; top: 0; left: 0; width: 150px; height: 1920px;
+          background: linear-gradient(90deg, rgba(236,242,255,0) 0%, rgba(236,242,255,0.16) 26%, rgba(244,247,255,0.92) 46%,
+                      #ffffff 50%, rgba(244,247,255,0.92) 54%, rgba(236,242,255,0.16) 74%, rgba(236,242,255,0) 100%); }
+</style>
+</head>
+<body>
+<div class="layer" id="supers"></div>
+<div class="layer" id="logoLayer">
+  <div id="lockupWrap">
+    <span class="logo" id="lockup">
+      <span class="mark" aria-hidden="true">
+        <svg id="mGlow" viewBox="0 0 32 32"><rect x="8.2" y="20.6" width="16.8" height="1.6" fill="#3b7bff"/></svg>
+        <svg id="mB1" viewBox="0 0 32 32"><path d="M2.5 30 L13.2 2 H18 L7.3 30 Z" fill="currentColor"/></svg>
+        <svg id="mB2" viewBox="0 0 32 32"><path d="M19.4 9.2 L27.6 30 H22.8 L17 15.3 Z" fill="currentColor" opacity="0.62"/></svg>
+        <svg id="mLine" viewBox="0 0 32 32"><rect id="lineRect" x="8.2" y="20.6" width="16.8" height="1.6" fill="var(--logo-light, #3b7bff)"/></svg>
+      </span>
+      <span class="words">
+        <span class="word clip"><span id="wWord">AUREVIA</span></span>
+        <span class="sub" id="wSub">Development Technologies</span>
+      </span>
+    </span>
+  </div>
+  <div id="sheenGlow"><div class="sheenMask"><div class="band"></div></div></div>
+  <div id="sheen" class="sheenMask"><div class="band"></div></div>
+</div>
+<script>
+  // ── easing: the website's own curves ──
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = (t) => ((ax * t + bx) * t + cx) * t, sy = (t) => ((ay * t + by) * t + cy) * t;
+    const dx = (t) => (3 * ax * t + 2 * bx) * t + cx;
+    return (x) => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) { const e = sx(t) - x; const d = dx(t); if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break; t -= e / d; }
+      t = Math.min(1, Math.max(0, t));
+      return sy(t);
+    };
+  }
+  const OUT = bezier(0.16, 1, 0.3, 1), INOUT = bezier(0.76, 0, 0.24, 1), CINE = bezier(0.65, 0, 0.15, 1), GLIDE = bezier(0.42, 0, 0.58, 1);
+  const cl = (x) => Math.min(1, Math.max(0, x));
+  const prog = (t, a, d) => cl((t - a) / d);
+
+  let CUES = [], LIGHT = [], LOGO = {}, BLOCKS = {};
+
+  window.setup = (cfg) => {
+    CUES = cfg.cues; LIGHT = cfg.light; LOGO = cfg.logo;
+    const sup = document.getElementById('supers');
+    for (const c of CUES) {
+      const b = document.createElement('div');
+      b.className = `block ${c.style}`;
+      b.style.top = c.top + 'px';
+      b.innerHTML = c.lines.map((l) => `<span class="ln"><span>${l}</span></span>`).join('');
+      sup.appendChild(b);
+      let glint = null;
+      if (c.glint) {
+        glint = b.cloneNode(true);
+        glint.classList.add('glint');
+        sup.appendChild(glint);
+      }
+      BLOCKS[c.id] = { el: b, spans: [...b.querySelectorAll('.ln > span')], glint, cue: c };
+    }
+    // fit: one size for all statements, so the film reads as one voice
+    const st = Object.values(BLOCKS).filter((x) => x.cue.style === 'statement');
+    st.forEach((x) => x.el.style.visibility = 'visible');
+    let fs = 60;
+    const maxW = Math.max(...st.flatMap((x) => x.spans.map((s) => s.getBoundingClientRect().width)));
+    if (maxW > cfg.maxWidth) fs = Math.floor(60 * cfg.maxWidth / maxW);
+    document.documentElement.style.setProperty('--fs', fs + 'px');
+    st.forEach((x) => x.el.style.visibility = 'hidden');
+    // lockup zoom
+    const wrap = document.getElementById('lockupWrap');
+    wrap.style.visibility = 'visible';
+    const lk = document.getElementById('lockup');
+    lk.style.zoom = 1;
+    const w0 = lk.getBoundingClientRect().width;
+    const z = cfg.logoWidth / w0;
+    lk.style.zoom = z;
+    const h = lk.getBoundingClientRect().height;
+    wrap.style.top = (cfg.logoCenterY - h / 2) + 'px';
+    wrap.style.visibility = 'hidden';
+    return { statementFont: fs, lockupZoom: z, lockupWidth: lk.getBoundingClientRect().width, lockupHeight: h,
+             maxStatementWidth: maxW };
+  };
+
+  window.setMask = (url) => { LOGO.mask = url; };   // the lockup's own final frame, used to mask the sheen
+
+  function lightY(t) {               // the S01 light line on screen (px from top), from the CG camera
+    const f = t * 24;
+    const i = Math.max(0, Math.min(LIGHT.length - 2, Math.floor(f)));
+    const u = f - i;
+    return (LIGHT[i] * (1 - u) + LIGHT[i + 1] * u) * 1920;
+  }
+
+  function lineIn(span, t, t0, k) {    // masked rise, the site's "reveal lines" feel
+    const p = OUT(prog(t, t0 + 0.11 * k, 0.9));
+    span.style.transform = `translate3d(0, ${(1 - p) * 104}%, 0)`;
+    span.style.opacity = String(cl(p * 1.6));
+    return p;
+  }
+
+  window.render = (t, mode) => {
+    // ── supers ──
+    for (const { el, spans, glint, cue: c } of Object.values(BLOCKS)) {
+      const on = mode === 'supers' && t >= c.in - 0.001 && t < c.out + 0.45;
+      el.style.visibility = on ? 'visible' : 'hidden';
+      if (glint) glint.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) continue;
+      const out = INOUT(prog(t, c.out, 0.42));
+      el.style.opacity = String(1 - out);
+      el.style.transform = `translate3d(0, ${-14 * out}px, 0)`;
+      el.style.filter = out > 0 ? `blur(${(out * 7).toFixed(2)}px) drop-shadow(0 0 26px rgba(0,0,0,0.55))` : '';
+      if (c.reveal === 'light') {
+        // NOTHING GREAT / BEGINS ORDINARY. is written by the travelling line of light
+        const y = lightY(t) - c.top;
+        const m = `linear-gradient(to bottom, #000 0px, #000 ${y - 10}px, transparent ${y + 10}px)`;
+        el.style.webkitMaskImage = m; el.style.maskImage = m;
+        spans.forEach((s) => { s.style.transform = 'none'; s.style.opacity = '1'; });
+        if (glint) {
+          const band = `linear-gradient(to bottom, transparent ${y - 46}px, #000 ${y - 4}px, transparent ${y + 22}px)`;
+          glint.style.webkitMaskImage = band; glint.style.maskImage = band;
+          glint.style.opacity = String(0.9 * (1 - prog(t, c.in + 0.9, 0.6)) * (1 - out));
+        }
+      } else {
+        el.style.webkitMaskImage = ''; el.style.maskImage = '';
+        spans.forEach((s, k) => lineIn(s, t, c.in, k));
+      }
+    }
+    // ── logo ──
+    const L = LOGO, wrap = document.getElementById('lockupWrap'), sheen = document.getElementById('sheen');
+    const logoOn = mode === 'logo' && t >= L.line_draw[0] - 0.001;
+    wrap.style.visibility = logoOn ? 'visible' : 'hidden';
+    sheen.style.visibility = 'hidden';
+    const glow = document.getElementById('sheenGlow');
+    glow.style.visibility = 'hidden';
+    if (!logoOn) return;
+    // 1 · the line of light draws itself, left → right
+    const pl = OUT(prog(t, L.line_draw[0], L.line_draw[1] - L.line_draw[0]));
+    const rect = document.getElementById('lineRect');
+    rect.style.transformBox = 'fill-box'; rect.style.transformOrigin = '0% 50%';
+    rect.style.transform = `scaleX(${pl.toFixed(4)})`;
+    const g = document.getElementById('mGlow');
+    const gr = g.querySelector('rect');
+    gr.style.transformBox = 'fill-box'; gr.style.transformOrigin = '0% 50%';
+    gr.style.transform = `scaleX(${pl.toFixed(4)})`;
+    const glowAmt = 0.85 * pl * (1 - 0.75 * prog(t, L.line_draw[1], 0.9));
+    g.style.opacity = String(glowAmt);
+    g.style.filter = 'blur(1.1px)';
+    // 2 · the blades resolve around it
+    const pb = OUT(prog(t, L.blades_in[0], L.blades_in[1] - L.blades_in[0]));
+    for (const [id, dy] of [['mB1', 1], ['mB2', -1]]) {
+      const el = document.getElementById(id);
+      el.style.opacity = String(pb);
+      el.style.filter = pb < 1 ? `blur(${((1 - pb) * 1.4).toFixed(3)}px)` : '';
+      el.style.transform = `translate3d(0, ${((1 - pb) * 1.6 * dy).toFixed(3)}px, 0)`;
+    }
+    // 3 · the wordmark, then the descriptor
+    const pw = OUT(prog(t, L.wordmark_in[0], L.wordmark_in[1] - L.wordmark_in[0]));
+    const w = document.getElementById('wWord');
+    w.style.transform = `translate3d(0, ${((1 - pw) * 105).toFixed(2)}%, 0)`;
+    w.style.opacity = String(cl(pw * 1.5));
+    const ps = OUT(prog(t, L.sub_in[0], L.sub_in[1] - L.sub_in[0]));
+    const s = document.getElementById('wSub');
+    s.style.opacity = String(ps);
+    s.style.transform = `translate3d(${((1 - ps) * -6).toFixed(2)}px, 0, 0)`;
+    // 4 · a silver reflection crosses the logo, left → right, over the lockup only
+    if (L.mask && t >= L.sheen[0] && t <= L.sheen[1]) {
+      const pp = GLIDE(prog(t, L.sheen[0], L.sheen[1] - L.sheen[0]));
+      const r = document.getElementById('lockup').getBoundingClientRect();
+      const x = (r.left - 110) + (r.width + 220) * pp;          // band centre, CSS px
+      const fade = Math.sin(Math.PI * cl(pp));                   // in and out at the ends
+      for (const el of [sheen, glow]) {
+        el.style.visibility = 'visible';
+        const m = el.classList.contains('sheenMask') ? el : el.querySelector('.sheenMask');
+        m.style.webkitMaskImage = `url(${L.mask})`;
+        const b = m.querySelector('.band');
+        b.style.transform = `translate3d(${(x - 75).toFixed(2)}px, 0, 0) skewX(-22deg)`;
+        b.style.transformOrigin = `75px ${(r.top + r.height / 2).toFixed(1)}px`;
+      }
+      sheen.style.opacity = String(fade);
+      glow.style.opacity = String(0.75 * fade);
+    }
+  };
+</script>
+</body>
+</html>

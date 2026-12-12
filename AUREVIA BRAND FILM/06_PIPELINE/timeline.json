@@ -1,0 +1,390 @@
+{
+ "_about": "Master timeline for BEYOND DIGITAL. Every renderer (Blender, web capture, type, audio, edit) reads this file, so picture and sound stay locked to the same cues. Times are seconds; frames = round(t * fps).",
+ "title": "AUREVIA — BEYOND DIGITAL.",
+ "fps": 24,
+ "duration": 30.0,
+ "width": 2160,
+ "height": 3840,
+ "cg_render": {
+  "width": 1080,
+  "height": 1920,
+  "note": "Cycles plates render at 1080x1920 (Instagram's native size) and are upscaled for the 2160x3840 master; type, logo and web footage are rendered natively at 2160x3840."
+ },
+ "tempo_bpm": 120,
+ "scenes": [
+  {
+   "id": "S01",
+   "name": "THE DARKNESS",
+   "start": 0.0,
+   "end": 4.0
+  },
+  {
+   "id": "S02",
+   "name": "THE CREATION",
+   "start": 4.0,
+   "end": 9.0
+  },
+  {
+   "id": "S03",
+   "name": "THE DIGITAL WORLD",
+   "start": 9.0,
+   "end": 16.0
+  },
+  {
+   "id": "S04",
+   "name": "THE IMPACT",
+   "start": 16.0,
+   "end": 24.0
+  },
+  {
+   "id": "S05",
+   "name": "THE BRAND REVEAL",
+   "start": 24.0,
+   "end": 30.0
+  }
+ ],
+ "shots": [
+  {
+   "id": "S01-02",
+   "src": "cg_monolith",
+   "start": 0.0,
+   "end": 9.0,
+   "note": "One continuous camera move: darkness, the monolith, the louvre opens, the camera flies through the light."
+  },
+  {
+   "id": "S03-A",
+   "src": "web",
+   "project": "aurevia",
+   "device": "desktop",
+   "start": 9.0,
+   "end": 11.0
+  },
+  {
+   "id": "S03-B",
+   "src": "web",
+   "project": "havana-rumba",
+   "device": "mobile",
+   "start": 11.0,
+   "end": 12.5
+  },
+  {
+   "id": "S03-C",
+   "src": "web",
+   "project": "seviche",
+   "device": "duo",
+   "start": 12.5,
+   "end": 14.0
+  },
+  {
+   "id": "S03-D1",
+   "src": "web",
+   "project": "molly-malones",
+   "device": "desktop",
+   "start": 14.0,
+   "end": 14.5
+  },
+  {
+   "id": "S03-D2",
+   "src": "web",
+   "project": "garage-on-market",
+   "device": "mobile",
+   "start": 14.5,
+   "end": 15.0
+  },
+  {
+   "id": "S03-D3",
+   "src": "web",
+   "project": "varanese",
+   "device": "desktop",
+   "start": 15.0,
+   "end": 15.5
+  },
+  {
+   "id": "S03-D4",
+   "src": "web",
+   "project": "wild-swann",
+   "device": "mobile",
+   "start": 15.5,
+   "end": 16.0
+  },
+  {
+   "id": "S04-A",
+   "src": "cg_nave",
+   "start": 16.0,
+   "end": 20.0,
+   "note": "Fast, precise glide down a nave of leaning obsidian blades under silver light."
+  },
+  {
+   "id": "S04-B",
+   "src": "cg_aperture",
+   "start": 20.0,
+   "end": 24.0,
+   "note": "The two monumental blades; the line of light ignites between them at 21.5."
+  },
+  {
+   "id": "S05",
+   "src": "logo",
+   "start": 24.0,
+   "end": 30.0
+  }
+ ],
+ "type": [
+  {
+   "id": "T1",
+   "lines": [
+    "NOTHING GREAT",
+    "BEGINS ORDINARY."
+   ],
+   "in": 1.05,
+   "out": 3.6,
+   "style": "statement"
+  },
+  {
+   "id": "T2a",
+   "lines": [
+    "VISION."
+   ],
+   "in": 4.75,
+   "out": 7.4,
+   "style": "triad",
+   "slot": 0
+  },
+  {
+   "id": "T2b",
+   "lines": [
+    "PRECISION."
+   ],
+   "in": 5.5,
+   "out": 7.4,
+   "style": "triad",
+   "slot": 1
+  },
+  {
+   "id": "T2c",
+   "lines": [
+    "INNOVATION."
+   ],
+   "in": 6.25,
+   "out": 7.4,
+   "style": "triad",
+   "slot": 2
+  },
+  {
+   "id": "T3",
+   "lines": [
+    "WE CREATE",
+    "DIGITAL EXPERIENCES."
+   ],
+   "in": 9.5,
+   "out": 13.8,
+   "style": "statement"
+  },
+  {
+   "id": "T4a",
+   "lines": [
+    "WE DON’T FOLLOW",
+    "THE FUTURE."
+   ],
+   "in": 16.6,
+   "out": 19.85,
+   "style": "statement"
+  },
+  {
+   "id": "T4b",
+   "lines": [
+    "WE BUILD IT."
+   ],
+   "in": 21.5,
+   "out": 23.85,
+   "style": "hero"
+  },
+  {
+   "id": "T5",
+   "lines": [
+    "DIGITAL, REDEFINED."
+   ],
+   "in": 26.4,
+   "out": 30.0,
+   "style": "endline"
+  }
+ ],
+ "logo": {
+  "line_draw": [
+   24.5,
+   25.05
+  ],
+  "blades_in": [
+   24.8,
+   25.55
+  ],
+  "wordmark_in": [
+   25.2,
+   26.05
+  ],
+  "sub_in": [
+   25.6,
+   26.35
+  ],
+  "sheen": [
+   27.55,
+   28.65
+  ],
+  "hold_until": 30.0
+ },
+ "sound_cues": {
+  "ignition": 0.25,
+  "s02_hit": 4.0,
+  "triad_hits": [
+   4.75,
+   5.5,
+   6.25
+  ],
+  "flash": 8.7,
+  "s03_downbeat": 9.0,
+  "s04_hit": 16.0,
+  "nave_to_aperture_cut": 20.0,
+  "crossbar_ignition": 21.5,
+  "silence": 24.0,
+  "brand_sound": 24.5
+ },
+ "cutdown": {
+  "_about": "15 s cutdown. Every cut sits on the 120 BPM beat grid; picture segments are master time ranges (whole frames). Supers and logo are re-timed for the cutdown and rendered from this block.",
+  "duration": 15.0,
+  "segments": [
+   {
+    "id": "C1",
+    "start": 0.0,
+    "end": 2.5,
+    "src": "S01-02",
+    "master_in": 1.0833333333333333
+   },
+   {
+    "id": "C2",
+    "start": 2.5,
+    "end": 4.5,
+    "src": "S01-02",
+    "master_in": 4.0
+   },
+   {
+    "id": "C3",
+    "start": 4.5,
+    "end": 6.5,
+    "src": "S03",
+    "master_in": 9.0
+   },
+   {
+    "id": "C4",
+    "start": 6.5,
+    "end": 7.5,
+    "src": "S03",
+    "master_in": 14.0
+   },
+   {
+    "id": "C5",
+    "start": 7.5,
+    "end": 9.5,
+    "src": "S04-A",
+    "master_in": 16.0
+   },
+   {
+    "id": "C6",
+    "start": 9.5,
+    "end": 11.5,
+    "src": "S04-B",
+    "master_in": 21.0
+   },
+   {
+    "id": "C7",
+    "start": 11.5,
+    "end": 15.0,
+    "src": "S05",
+    "master_in": null
+   }
+  ],
+  "type": [
+   {
+    "id": "T1",
+    "lines": [
+     "NOTHING GREAT",
+     "BEGINS ORDINARY."
+    ],
+    "in": 0.0,
+    "out": 2.05,
+    "style": "statement",
+    "light_offset": 1.0833333333333333
+   },
+   {
+    "id": "T3",
+    "lines": [
+     "WE CREATE",
+     "DIGITAL EXPERIENCES."
+    ],
+    "in": 4.6,
+    "out": 7.05,
+    "style": "statement"
+   },
+   {
+    "id": "T4a",
+    "lines": [
+     "WE DON’T FOLLOW",
+     "THE FUTURE."
+    ],
+    "in": 7.6,
+    "out": 9.05,
+    "style": "statement"
+   },
+   {
+    "id": "T4b",
+    "lines": [
+     "WE BUILD IT."
+    ],
+    "in": 10.0,
+    "out": 11.05,
+    "style": "hero"
+   },
+   {
+    "id": "T5",
+    "lines": [
+     "DIGITAL, REDEFINED."
+    ],
+    "in": 13.3,
+    "out": 15.0,
+    "style": "endline"
+   }
+  ],
+  "logo": {
+   "line_draw": [
+    12.0,
+    12.55
+   ],
+   "blades_in": [
+    12.3,
+    13.05
+   ],
+   "wordmark_in": [
+    12.7,
+    13.55
+   ],
+   "sub_in": [
+    13.1,
+    13.85
+   ],
+   "sheen": [
+    13.95,
+    14.75
+   ],
+   "hold_until": 15.0
+  },
+  "sound_cues": {
+   "open": 0.0,
+   "s02_hit": 2.5,
+   "s03_downbeat": 4.5,
+   "montage": 6.5,
+   "s04_hit": 7.5,
+   "aperture": 9.5,
+   "crossbar_ignition": 10.0,
+   "silence": 11.5,
+   "brand_sound": 12.0
+  }
+ }
+}

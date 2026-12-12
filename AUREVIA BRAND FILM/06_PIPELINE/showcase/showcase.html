@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S03 showcase stage</title>
+<style>
+  /* S03 · THE DIGITAL WORLD — the real sites on floating obsidian-and-chrome displays.
+     1080×1920 CSS px, rendered at device scale 2 → 2160×3840. Driven frame by frame
+     by render_showcase.js through window.setFrame(state). */
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050608; }
+  #bg { position: absolute; inset: 0;
+        background:
+          radial-gradient(70% 38% at 50% 60%, rgba(120,132,150,0.16) 0%, rgba(40,44,52,0.10) 45%, rgba(5,6,8,0) 75%),
+          radial-gradient(140% 60% at 50% 100%, #0b0d10 0%, #050608 60%),
+          #050608; }
+  #horizon { position: absolute; left: 0; right: 0; height: 2px; top: 1460px;
+             background: linear-gradient(90deg, rgba(140,150,165,0) 0%, rgba(140,150,165,0.10) 30%, rgba(170,180,195,0.16) 50%, rgba(140,150,165,0.10) 70%, rgba(140,150,165,0) 100%);
+             filter: blur(1px); }
+  #stage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 46%; }
+  .dev { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; display: none; }
+  /* machined chrome edge → black bezel → screen */
+  .edge { position: relative; padding: 3px; border-radius: var(--r);
+          background: linear-gradient(180deg, #fdfdfe 0%, #d9dde2 30%, #8d949e 49%, #5d646e 52%, #b9bfc7 72%, #eef0f3 100%);
+          box-shadow: 0 70px 160px rgba(0,0,0,0.78), 0 18px 40px rgba(0,0,0,0.55);
+          -webkit-box-reflect: below 26px linear-gradient(to bottom, rgba(255,255,255,0) 58%, rgba(255,255,255,0.16) 100%); }
+  .bezel { position: relative; border-radius: calc(var(--r) - 3px); background: #050608; padding: var(--b); overflow: hidden; }
+  .screen { position: relative; border-radius: calc(var(--r) - 3px - var(--b)); overflow: hidden; background: #000; }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+           background: linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(235,240,248,0.085) 49%, rgba(255,255,255,0) 60%);
+           background-size: 320% 100%; }
+  .desk { --r: 22px; --b: 12px; }
+  .phone { --r: 66px; --b: 13px; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="horizon"></div>
+<div id="stage">
+  <div class="dev desk" id="d1"><div class="edge"><div class="bezel"><div class="screen"><img alt=""><div class="glare"></div></div></div></div></div>
+  <div class="dev desk" id="d2"><div class="edge"><div class="bezel"><div class="screen"><img alt=""><div class="glare"></div></div></div></div></div>
+  <div class="dev phone" id="p1"><div class="edge"><div class="bezel"><div class="screen"><img alt=""><div class="glare"></div></div></div></div></div>
+</div>
+<script>
+  // state: { horizonY, devices: { id: { show, src, w, h, x, y, rx, ry, rz, z, glare, dim } } }
+  window.setFrame = async (state) => {
+    document.getElementById('horizon').style.top = (state.horizonY ?? 1460) + 'px';
+    const waits = [];
+    for (const id of ['d1', 'd2', 'p1']) {
+      const el = document.getElementById(id);
+      const s = state.devices[id];
+      if (!s || !s.show) { el.style.display = 'none'; continue; }
+      el.style.display = 'block';
+      const scr = el.querySelector('.screen');
+      scr.style.width = s.w + 'px';
+      scr.style.height = s.h + 'px';
+      const img = el.querySelector('img');
+      if (img.getAttribute('src') !== s.src) {
+        img.setAttribute('src', s.src);
+        waits.push(img.decode().catch(() => {}));
+      }
+      img.style.filter = s.dim ? `brightness(${s.dim})` : '';
+      const box = el.querySelector('.edge').getBoundingClientRect();
+      const W = el.offsetWidth, H = el.offsetHeight;
+      el.style.transformOrigin = `${W / 2}px ${H / 2}px`;
+      el.style.transform = `translate3d(${s.x - W / 2}px, ${s.y - H / 2}px, ${s.z || 0}px) rotateX(${s.rx || 0}deg) rotateY(${s.ry || 0}deg) rotateZ(${s.rz || 0}deg)`;
+      el.style.zIndex = String(s.zi || 1);
+      el.querySelector('.glare').style.backgroundPosition = `${s.glare ?? 50}% 0`;
+    }
+    await Promise.all(waits);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return true;
+  };
+</script>
+</body>
+</html>

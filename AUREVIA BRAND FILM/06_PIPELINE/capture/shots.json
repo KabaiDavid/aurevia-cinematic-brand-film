@@ -1,0 +1,10 @@
+[
+ {"name": "aurevia_scroll", "shot": "S03-A", "url": "https://aurevia-website.pages.dev/?tier=high", "device": "desktop", "preroll_ms": 3600, "duration_ms": 2600, "scroll": [[0, 0], [300, 0], [2600, 640]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "havana_mobile", "shot": "S03-B", "url": "https://havana-rumba.pages.dev/", "device": "mobile", "preroll_ms": 2200, "duration_ms": 2200, "scroll": [[0, 0], [300, 0], [2200, 600]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "seviche_desktop", "shot": "S03-C", "url": "https://seviche-premium-website.pages.dev/", "device": "desktop", "preroll_ms": 2200, "duration_ms": 2200, "scroll": [[0, 0], [250, 0], [2200, 500]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "seviche_mobile", "shot": "S03-C", "url": "https://seviche-premium-website.pages.dev/", "device": "mobile", "preroll_ms": 2200, "duration_ms": 2200, "scroll": [[0, 0], [250, 0], [2200, 560]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "molly_desktop", "shot": "S03-D1", "url": "https://molly-malones-premium-website.pages.dev/", "device": "desktop", "preroll_ms": 2200, "duration_ms": 1200, "scroll": [[0, 0], [1200, 200]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "garage_mobile", "shot": "S03-D2", "url": "https://garage-on-market.pages.dev/", "device": "mobile", "preroll_ms": 2200, "duration_ms": 1200, "scroll": [[0, 0], [1200, 240]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "varanese_desktop", "shot": "S03-D3", "url": "https://varanese-premium-website.pages.dev/", "device": "desktop", "preroll_ms": 2200, "duration_ms": 1200, "scroll": [[0, 0], [1200, 200]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "wildswann_mobile", "shot": "S03-D4", "url": "https://wild-swann-premium.pages.dev/", "device": "mobile", "preroll_ms": 2200, "duration_ms": 1200, "scroll": [[0, 0], [1200, 240]], "out_fps": 24, "subframes": 8, "samples": 4}
+]
