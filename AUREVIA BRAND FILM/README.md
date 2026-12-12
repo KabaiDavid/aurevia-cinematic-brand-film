@@ -8,7 +8,7 @@
 | Folder | Contents |
 | --- | --- |
 | `01_FINAL_EXPORTS/` | **`AUREVIA_BEYOND_DIGITAL_30s_MASTER_2160x3840_H265.mp4`**: the film. 2160×3840, 24 fps, HEVC Main10 4:2:0, Rec.709, AAC 320 kb/s 48 kHz.<br>**`…_30s_REELS_1080x1920_H264.mp4`**: the Instagram Reels upload. 1080×1920, 24 fps, H.264 High 4.2, AAC 256 kb/s, fast-start.<br>**`…_30s_TEXTLESS_2160x3840_H265.mp4`**: no supers, with the logo and score.<br>**`…_15s_CUTDOWN_2160x3840_H265.mp4`** and **`…_15s_CUTDOWN_REELS_1080x1920_H264.mp4`**: the 15-second cutdown, with its own edit of the score. |
-| `02_AUDIO/` | Final mixes (WAV, 48 kHz / 24-bit): **−14 LUFS integrated, −1.15 dBTP**. Stems for each version (music, drums, SFX, brand sound; 32-bit float) and a loudness report per version. |
+| `02_AUDIO/` | Final mixes (WAV, 48 kHz / 24-bit): **−14 LUFS integrated, −2.5 dBTP**, 1.5 dB under the −1 dBTP delivery ceiling so that the AAC sound of every MP4 stays under it too (−1.8 to −2.2 dBTP measured). Stems for each version (music, drums, SFX, brand sound; 32-bit float) and a loudness report per version. |
 | `03_SCENE_ASSETS/` | `plates/`: clean per-scene clips (textless).<br>`stills/`: 4K key frames.<br>`web_captures/`: the real site recordings used in S03.<br>`type_layers/`: every super and the logo reveal with alpha (WebM VP9), plus transparent 4K PNGs of each super and of the final lockup. |
 | `04_BRAND_ASSETS/` | The AUREVIA mark and lockup exactly as defined in the website's code, the brand tokens, and the two brand typefaces with their SIL Open Font Licences. |
 | `05_PRODUCTION_DOCS/` | `01_TREATMENT_AND_PRODUCTION_PLAN.md`: the creative treatment and the scene-by-scene plan.<br>`02_AI_GENERATION_PROMPTS.md`: prompts for an optional AI-generated alternate take of the CG scenes.<br>`03_QC_REPORT.md`: the final quality control.<br>`qc/`: contact sheets of the master (a frame every half second) and of the cutdown (every quarter second), and the logo check. |
@@ -39,7 +39,7 @@
 | S03 showcase | `node showcase/render_showcase.js` | `render/S03` |
 | Type and logo | `node type/render_type.js all` and `node type/render_type.js all cutdown` | `type/…` |
 | Score | `python3 audio/score.py all` | `../02_AUDIO/` |
-| Finish and encode | `python3 edit/finish.py all`, then `stills`, `layers`, `plates` | `../01_FINAL_EXPORTS/`, `../03_SCENE_ASSETS/` |
+| Finish and encode | `python3 edit/finish.py all`, then `stills`, `layers`, `plates`. After a change to the sound alone, `python3 edit/finish.py all layback` lays the new mix onto the finished files without re-encoding the picture. | `../01_FINAL_EXPORTS/`, `../03_SCENE_ASSETS/` |
 | QC | `python3 edit/qc.py` (runs `edit/logo_reference.js` for the logo check) | `work/qc.json`, `work/qc_tables.md`, contact sheets, `../05_PRODUCTION_DOCS/qc/` |
 
 Requirements: Blender 5.3 as a Python module (`bpy`), Node 22 with Playwright and Chromium, Python 3 with NumPy, SciPy and OpenCV, and ffmpeg with libx265, libx264 and libvpx.

@@ -28,7 +28,9 @@ PIPE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(PIPE)
 AUDIO_OUT = os.path.join(ROOT, '02_AUDIO')
 TL = json.load(open(os.path.join(PIPE, 'timeline.json'), encoding='utf-8'))
-TARGET_LUFS, CEILING_DBTP = -14.0, -1.0
+TARGET_LUFS, CEILING_DBTP = -14.0, -1.0   # the delivery spec, for every delivered file
+CODEC_HEADROOM_DB = 1.5   # AAC encoding overshoots this mix by up to 1.25 dB on a single transient: the mix is limited
+                          # 1.5 dB under the ceiling (-2.5 dBTP), so every MP4 stays under it too, not only the WAV
 SUB_TRIM, PAD_TRIM = 0.22, 1.0    # sustained lows sit under the hits; the music lives in the mids (phones)
 MID_LIFT = 1.7                    # strings, brass, arp, choir
 
@@ -51,7 +53,8 @@ def rng_for(*key):
     return np.random.default_rng(zlib.crc32(repr(key).encode()))
 
 
-R = np.random.default_rng(20261212)
+SEED = 20261212
+R = np.random.default_rng(SEED)   # reseeded for each version in __main__, so 'all' renders what each version alone would
 
 # ───────────────────────── DSP ─────────────────────────
 
@@ -896,7 +899,7 @@ def finish(buses, dur, tag, silence=None):
     # loudness: find the gain that puts the limited mix at the target
     gain_db = TARGET_LUFS - lufs_integrated(mix)
     for _ in range(4):
-        out = limiter(mix * 10 ** (gain_db / 20), CEILING_DBTP - 0.15)
+        out = limiter(mix * 10 ** (gain_db / 20), CEILING_DBTP - CODEC_HEADROOM_DB)
         err = TARGET_LUFS - lufs_integrated(out)
         if abs(err) < 0.05:
             break
@@ -938,7 +941,9 @@ def finish(buses, dur, tag, silence=None):
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if which in ('master', 'all'):
+        R = np.random.default_rng(SEED)
         finish(arrange_master(), TL['duration'], 'master_30s', silence=(TL['sound_cues']['silence'], TL['sound_cues']['brand_sound']))
     if which in ('cutdown', 'all'):
+        R = np.random.default_rng(SEED)
         cd = TL['cutdown']['sound_cues']
         finish(arrange_cutdown(), TL['cutdown']['duration'], 'cutdown_15s', silence=(cd['silence'], cd['brand_sound']))

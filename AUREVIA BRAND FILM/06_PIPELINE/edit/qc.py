@@ -10,10 +10,13 @@ Checks, per export in 01_FINAL_EXPORTS:
     counts a dark frame with a small logo on it as black), and "empty" frames, in
     which nothing at all is lit: those must fall inside the intended cuts to black;
   * white frames: only the intended whiteout / flash transitions;
-  * static runs (no change over half a second, measured on a coarse image so that
-    the film grain does not hide a frozen picture): only the holds of the end card;
-  * the delivered (AAC) soundtrack: integrated loudness and true peak, the silence
-    under the cut to black, and sync where it can be measured exactly: the film's
+  * static runs (no frame of the next half second departs from the first, measured
+    over the parts of the frame that hold picture, so that a logo animating on black
+    counts as much as a moving camera, with a threshold three times the change grain
+    alone gives): only the holds of the end card;
+  * the delivered (AAC) soundtrack, against the delivery spec (-14 LUFS +-0.5 LU, true
+    peak at most -1 dBTP, sync within EBU R37): integrated loudness and true peak, the
+    silence under the cut to black, and sync where it can be measured exactly: the film's
     first sound against its first light, and the brand sound against the first
     frame of the logo reveal (both come out of digital silence and black);
   * textless version: identical to the master except where a super is on screen;
@@ -41,7 +44,13 @@ EXPORTS = os.path.join(ROOT, '01_FINAL_EXPORTS')
 DOCS_QC = os.path.join(ROOT, '05_PRODUCTION_DOCS', 'qc')     # images the QC report shows
 FPS = 24
 LIT = 40          # 8-bit full range: a frame whose 20th-brightest pixel is below this has nothing lit
-STILL = 0.3       # mean change (8-bit levels) over half a second, on a 54 x 96 image, below which a picture is static
+LIT_CELL = 16     # a cell of the 135 x 240 image whose mean is above this holds picture
+STILL = 1.0       # the most any frame of the next half second departs from a frame (mean over the cells that hold
+                  # picture, 8-bit levels), below which a picture is static: grain alone gives about 0.34, the film's
+                  # slowest moment before the logo about 3
+
+SOUND_SPEC = dict(lufs=(-14.5, -13.5), true_peak_max=-1.0, silence_max_dbfs=-60.0, sync_ms=(-40.0, 60.0))
+# for every delivered file, not only the WAV mix: the cut to black silent, the sound at most 40 ms early, 60 ms late
 
 BRIEF_COPY = {   # exactly as the brief gives it (the apostrophe set typographically)
     'T1': 'NOTHING GREAT BEGINS ORDINARY.', 'T2a': 'VISION.', 'T2b': 'PRECISION.', 'T2c': 'INNOVATION.',
@@ -55,6 +64,13 @@ SPEC = {
     '_15s_CUTDOWN_2160': dict(codec='hevc', w=2160, h=3840, pix='yuv420p10le', dur=15.0),
     '_CUTDOWN_REELS_': dict(codec='h264', w=1080, h=1920, pix='yuv420p', dur=15.0),
 }
+
+
+def landed(a, b, x1=0.16, x2=0.3):
+    """When an element arriving from a to b on the type page's OUT ease, cubic-bezier(0.16, 1, 0.3, 1), has covered
+    99 % of its travel: its y is 1 - (1 - s)^3, so that is at s = 1 - 0.01^(1/3), 62 % of the way through its time."""
+    s = 1 - 0.01 ** (1 / 3)
+    return a + (3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s ** 2 * x2 + s ** 3) * (b - a)
 
 
 def intended(version):
@@ -72,7 +88,7 @@ def intended(version):
     empty.append((sc['silence'], sc['brand_sound']))      # the cut to black before the logo
     sync.append(('brand reveal', sc['silence'] + 0.1, sc['silence']))
     return {'empty': empty, 'white': white, 'sync': sync,
-            'still': empty + [(lg['sub_in'][1], lg['hold_until'])],   # and the end card, held to be read
+            'still': empty + [(landed(*lg['sub_in']), lg['hold_until'])],   # and the end card, held to be read, once built
             'silence': (sc['silence'], sc['brand_sound']), 'brand_sound': sc['brand_sound']}
 
 
@@ -138,16 +154,20 @@ def frames(path, w=540, h=960):
 
 def picture(path, version):
     """Empty, white and static frames, from the decoded picture."""
-    top, mean, coarse, fine = [], [], [], []
+    top, mean, fine = [], [], []
     for y in frames(path):
         flat = y.ravel()
         top.append(float(np.partition(flat, flat.size - 20)[flat.size - 20]))   # the 20th-brightest pixel
         mean.append(float(flat.mean()))
-        coarse.append(y.reshape(96, 10, 54, 10).mean(axis=(1, 3), dtype=np.float32))
         fine.append(y.reshape(240, 4, 135, 4).mean(axis=(1, 3), dtype=np.float32))
-    top, mean, coarse = np.array(top), np.array(mean), np.stack(coarse)
+    top, mean, fine = np.array(top), np.array(mean), np.stack(fine)
     k = FPS // 2
-    change = np.abs(coarse[k:] - coarse[:-k]).mean(axis=(1, 2))     # frame f against frame f + 12
+
+    def lag(j):   # frame f against frame f + j, averaged over the cells that hold picture in either frame
+        held = np.maximum(fine[j:], fine[:-j]) > LIT_CELL
+        return (np.abs(fine[j:] - fine[:-j]) * held).sum(axis=(1, 2)) / np.maximum(held.sum(axis=(1, 2)), 1)
+    # the most the picture departs from frame f within the next half second, so that a passing highlight counts
+    change = np.max([lag(j)[:len(fine) - k] for j in range(1, k + 1)], axis=0)
     still = np.zeros(len(top), bool)
     for f in np.nonzero(change < STILL)[0]:
         still[f:f + k + 1] = True
@@ -164,7 +184,7 @@ def picture(path, version):
                                            for q, p in (('p5', 5), ('median', 50), ('p95', 95))},
         'first_light_s': {name: next((round(f / FPS, 4) for f in range(len(top)) if f / FPS >= at and top[f] >= LIT), None)
                           for name, _, at in want['sync']},
-    }, np.stack(fine)
+    }, fine
 
 
 def sound(path, version, first_light):
@@ -288,13 +308,13 @@ def tables(res):
                  f"{v['codec_name']} {v['profile']}, {v['pix_fmt']}, {v['width']}×{v['height']}, {v['r_frame_rate']} fps | "
                  f"{v['nb_frames']} | {p['duration_s']} s | {v['color_primaries']}/{v['color_transfer']}/{v['color_space']}, {v['color_range']} | "
                  f"{a['codec_name']} {int(a['bit_rate']) // 1000} kb/s, {a['sample_rate']} Hz, {a['channels']} ch |")
-    L += ['', '| Export | Loudness | True peak | Silence under the cut to black | Brand sound against its cue | '
-          'Sync: first sound against first light (+ = sound later) |', '| --- | --- | --- | --- | --- | --- |']
+    L += ['', '| Export | Spec | Loudness | True peak | Silence under the cut to black | Brand sound against its cue | '
+          'Sync: first sound against first light (+ = sound later) |', '| --- | --- | --- | --- | --- | --- | --- |']
     for n, p in res['exports'].items():
         s = p['sound']
         sy = '; '.join(f"{k}: {sign(v['sound_minus_picture_ms'])} ({v['first_sound_s']} s / {v['first_light_s']} s)"
                        for k, v in s['sync'].items())
-        L.append(f"| `{n}` | {s['integrated_lufs']} LUFS (LRA {s['lra_lu']} LU) | {s['true_peak_dbtp']} dBTP | "
+        L.append(f"| `{n}` | {'pass' if p['sound_meets_spec'] else '**FAIL**'} | {s['integrated_lufs']} LUFS (LRA {s['lra_lu']} LU) | {s['true_peak_dbtp']} dBTP | "
                  f"{s['silence_window_s'][0]}–{s['silence_window_s'][1]} s: peak {s['silence_peak_dbfs']} dBFS | "
                  f"{sign(s['brand_sound_vs_cue_ms'])} | {sy} |")
     L += ['', '| Export | Empty frames (nothing lit) | ffmpeg blackdetect | White frames | Static ≥ 0.5 s | Unintended |',
@@ -347,7 +367,12 @@ def main():
         p['picture'], th = picture(path, version)
         if '_MASTER_' in name or '_TEXTLESS_' in name:
             fine[name] = th
-        p['sound'] = sound(path, version, p['picture']['first_light_s'])
+        p['sound'] = s = sound(path, version, p['picture']['first_light_s'])
+        within = lambda v, lo, hi: v is not None and lo <= v <= hi
+        p['sound_meets_spec'] = bool(
+            within(s['integrated_lufs'], *SOUND_SPEC['lufs']) and within(s['true_peak_dbtp'], -99, SOUND_SPEC['true_peak_max'])
+            and within(s['silence_peak_dbfs'], -999, SOUND_SPEC['silence_max_dbfs'])
+            and all(within(v['sound_minus_picture_ms'], *SOUND_SPEC['sync_ms']) for v in s['sync'].values()))
         sheet = os.path.join(WORK, 'qc', name.replace('.mp4', '_contact.jpg'))
         contact(path, sheet, 12 if '30s' in name else 6)
         if '_MASTER_' in name or '_15s_CUTDOWN_2160' in name:

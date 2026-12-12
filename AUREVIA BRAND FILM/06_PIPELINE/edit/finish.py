@@ -11,7 +11,7 @@ monochrome grain glues it together, and the frames are piped straight into the
 encoders. Picture and sound come from the same timeline, so they stay in sync by
 construction.
 
-usage: python3 finish.py [master|cutdown|all] [preview=f,f,...] [stills]
+usage: python3 finish.py [master|cutdown|all] [preview=f,f,...] [stills|layers|plates|layback]
   master    01_FINAL_EXPORTS/AUREVIA_BEYOND_DIGITAL_30s_MASTER_2160x3840_H265.mp4
             01_FINAL_EXPORTS/AUREVIA_BEYOND_DIGITAL_30s_TEXTLESS_2160x3840_H265.mp4
             01_FINAL_EXPORTS/AUREVIA_BEYOND_DIGITAL_30s_REELS_1080x1920_H264.mp4
@@ -24,6 +24,8 @@ usage: python3 finish.py [master|cutdown|all] [preview=f,f,...] [stills]
             with alpha (supers on the 30 s timeline; the logo reveal from 24.0 s) and
             full-resolution transparent PNGs of each super and of the final lockup.
   plates    cuts the textless master into per-scene clips in 03_SCENE_ASSETS/plates/.
+  layback   lays the current mix from 02_AUDIO onto the finished files of a version, the
+            picture streams copied bit for bit: for a change to the sound alone.
 """
 import json
 import os
@@ -230,6 +232,9 @@ def finished(version, f, textless=False):
 
 
 # ---------------------------------------------------------------- encoding
+AAC_4K, AAC_REELS = '320k', '256k'   # always encoded from the 24-bit mix: one generation of lossy sound
+
+
 def x265(path, audio, n_frames):
     vf = ('scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,'
           'format=yuv420p10le')
@@ -241,20 +246,36 @@ def x265(path, audio, n_frames):
            '-c:v', 'libx265', '-preset', 'slow', '-profile:v', 'main10', '-x265-params', xp,
            '-tag:v', 'hvc1', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
            '-color_range', 'tv', '-frames:v', str(n_frames),
-           '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', path]
+           '-c:a', 'aac', '-b:a', AAC_4K, '-ar', '48000', '-movflags', '+faststart', path]
     return subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
 
-def reels(src, dst):
-    """Instagram Reels delivery: 1080x1920 H.264 High, 8-bit 4:2:0, from the 4K master."""
-    cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', src,
+def reels(src, dst, audio):
+    """Instagram Reels delivery: 1080x1920 H.264 High, 8-bit 4:2:0, from the 4K master's picture and the mix
+    itself (not the master's AAC, which would be a second lossy generation)."""
+    cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', src, '-i', audio, '-map', '0:v', '-map', '1:a',
            '-vf', 'scale=1080:1920:flags=lanczos+accurate_rnd,format=yuv420p',
            '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-level:v', '4.2',
            '-crf', '16', '-maxrate', '14M', '-bufsize', '28M', '-g', '48',
            '-x264-params', 'aq-mode=3:colorprim=bt709:transfer=bt709:colormatrix=bt709',
            '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv',
-           '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', dst]
+           '-c:a', 'aac', '-b:a', AAC_REELS, '-ar', '48000', '-movflags', '+faststart', dst]
     subprocess.run(cmd, check=True)
+
+
+def layback(version):
+    """The current mix onto every finished file of a version; the picture streams are copied, not re-encoded."""
+    v = VERSIONS[version]
+    for name in list(v['outputs'].values()) + [v['reels'][1]]:
+        path = os.path.join(EXPORTS, name)
+        hevc = name.endswith('_H265.mp4')
+        cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', path, '-i', v['audio'],
+               '-map', '0:v', '-map', '1:a', '-c:v', 'copy', *(['-tag:v', 'hvc1'] if hevc else []),
+               '-c:a', 'aac', '-b:a', AAC_4K if hevc else AAC_REELS, '-ar', '48000', '-movflags', '+faststart',
+               path + '.part.mp4']
+        subprocess.run(cmd, check=True)
+        os.replace(path + '.part.mp4', path)
+        print('laid back', path, flush=True)
 
 
 def to16(img):
@@ -282,7 +303,7 @@ def encode(version):
         os.replace(outs[k] + '.part.mp4', outs[k])
         print('wrote', outs[k], flush=True)
     src, dst = (os.path.join(EXPORTS, x) for x in v['reels'])
-    reels(src, dst)
+    reels(src, dst, v['audio'])
     print('wrote', dst, flush=True)
 
 
@@ -365,6 +386,10 @@ def main():
         return layers()
     if 'plates' in args:
         return plates()
+    if 'layback' in args:
+        for version in versions:
+            layback(version)
+        return
     if 'stills' in args:
         out = os.path.join(ROOT, '03_SCENE_ASSETS', 'stills')
         os.makedirs(out, exist_ok=True)
