@@ -67,6 +67,7 @@ _u, _v = (xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)
 VIGNETTE = (1 - 0.30 * np.clip((_u ** 2 * 0.9 + _v ** 2 * 0.55) ** 1.25, 0, 1))[..., None].astype(np.float32)
 DIAG = ((xx * 0.78 + yy * 0.42) / (W * 0.78 + H * 0.42)).astype(np.float32)        # 0 top-left → 1 bottom-right
 TOPSHADE = (1 - 0.45 * np.clip(1 - (yy / H) / 0.42, 0, 1) ** 1.6)[..., None].astype(np.float32)
+LENSSHADE = (1 - 0.72 * np.clip(1 - (yy / H) / 0.50, 0, 1) ** 1.15)[..., None].astype(np.float32)   # EXCELLENCE over the chrome
 del yy, xx, _u, _v
 
 
@@ -156,8 +157,10 @@ def picture(f):
         band = np.exp(-((DIAG - pos) / 0.022) ** 2)[..., None] + 0.35 * np.exp(-((DIAG - pos) / 0.09) ** 2)[..., None]
         out = out + band * np.array([1.6, 1.68, 1.85], np.float32) * np.sin(np.pi * p) ** 0.5
     # the craft shots carry supers at the top: a soft shade keeps them clean
-    if s['id'] in ('S04-A', 'S04-B', 'S04-C'):
+    if s['id'] in ('S04-A', 'S04-B'):
         out = out * TOPSHADE
+    elif s['id'] == 'S04-C':
+        out = out * LENSSHADE
     # 21.6–22.0: the craft falls to black
     if TO_BLACK[0] <= t < TO_BLACK[1]:
         out = out * (1 - INOUT((t - TO_BLACK[0]) / (TO_BLACK[1] - TO_BLACK[0])))
