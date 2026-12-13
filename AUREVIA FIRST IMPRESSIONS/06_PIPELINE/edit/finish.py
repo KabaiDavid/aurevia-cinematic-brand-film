@@ -72,8 +72,8 @@ GRADE = {
     # frame (S01: a dusky slate sky over an amber horizon) · density at the top · saturation · contrast
     'cg':       dict(sharpen=0.30, bloom=0.12, ev=-0.30, top=(0.82, 0.92, 1.10), bottom=(1.28, 1.0, 0.62),
                      dens=0.50, sat=1.12, con=1.12, topgrad=False),
-    'interior': dict(sharpen=0.30, bloom=0.13, ev=0.0, top=(1.10, 1.0, 0.80), bottom=(1.14, 1.0, 0.76),
-                     dens=0.0, sat=1.06, con=1.10, topgrad=True),
+    'interior': dict(sharpen=0.30, bloom=0.13, ev=-0.15, top=(1.10, 1.0, 0.80), bottom=(1.14, 1.0, 0.76),
+                     dens=0.0, sat=1.06, con=1.14, topgrad=True),
     'web':      dict(sharpen=0.0, bloom=0.035, ev=0.0, top=(1.0, 1.0, 1.0), bottom=(1.0, 1.0, 1.0),
                      dens=0.0, sat=1.0, con=1.0, topgrad=True),
     'studio':   dict(sharpen=0.25, bloom=0.06, ev=0.0, top=(1.04, 1.0, 0.94), bottom=(1.06, 1.0, 0.92),
