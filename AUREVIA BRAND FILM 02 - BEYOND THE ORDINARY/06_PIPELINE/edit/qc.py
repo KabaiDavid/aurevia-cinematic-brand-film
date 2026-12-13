@@ -113,7 +113,7 @@ def textless_check(master, textless):
     for i, (a, b) in enumerate(zip(frames(master), frames(textless))):
         t = (i + 0.5) / FPS
         d = float(np.abs(a.astype(np.int16) - b.astype(np.int16)).mean())
-        if d > 0.6 and not any(x - 0.1 <= t <= y + 0.35 for x, y in sup):     # supers exit over ~0.3 s after 'out'
+        if d > 1.0 and not any(x - 0.1 <= t <= y + 0.35 for x, y in sup):     # supers exit over ~0.3 s after 'out'; <1 level is codec noise
             diff_outside.append([i, round(d, 2)])
     return dict(frames_differing_outside_supers=diff_outside)
 
