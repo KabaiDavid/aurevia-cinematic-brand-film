@@ -31,6 +31,12 @@ RES = int(A.get('res', '1080'))
 SPP = int(A.get('spp', '40'))
 OUT = A.get('out', os.path.join(C.PIPE, 'work', 'render', 'FIELD'))
 FR = A.get('frames', '0-191')
+KG = float(A.get('keygain', '1'))      # look-dev overrides
+CG = float(A.get('cardgain', '1'))
+KLEN = float(A.get('keylen', '40'))
+ANISO = float(A.get('aniso', '0.25'))
+KSPREAD = float(A.get('kspread', '180'))
+KILL = set(filter(None, A.get('kill', '').split(',')))
 if '-' in FR and ',' not in FR:
     a, b = FR.split('-'); FRAMES = list(range(int(a), int(b) + 1))
 else:
@@ -64,7 +70,7 @@ def mat_machined_steel(name='MachinedSteel'):
     p, nt = C._principled(m)
     p.inputs['Base Color'].default_value = (0.70, 0.72, 0.75, 1)
     p.inputs['Metallic'].default_value = 1.0
-    p.inputs['Anisotropic'].default_value = 0.25
+    p.inputs['Anisotropic'].default_value = ANISO
     tc = nt.nodes.new('ShaderNodeTexCoord')
     mp = nt.nodes.new('ShaderNodeMapping')
     mp.inputs['Scale'].default_value = (3.0, 3.0, 420.0)
@@ -149,10 +155,10 @@ CARD = C.area_light('Card', size=(5.0, 8.0), energy=0.0, color=(0.92, 0.94, 1.0)
 RIM = C.area_light('Rim', size=(0.3, 10), energy=0.0, color=(0.82, 0.87, 0.98),
                    loc=(3.0, 40.0, 5.0), rot=(math.radians(90), 0, math.radians(180)), spread=50.0)
 # Key strips that only the steel can see (diffuse-invisible): the light finds only it.
-KEY_L = C.area_light('KeyL', size=(0.16, 14), energy=0.0, color=(0.9, 0.93, 1.0),
-                     loc=(-3.2, 18.5, 4.0), rot=(math.radians(90), 0, 0), spread=40.0)
-KEY_R = C.area_light('KeyR', size=(0.3, 14), energy=0.0, color=(0.9, 0.93, 1.0),
-                     loc=(9.0, 24.0, 4.0), rot=(math.radians(90), 0, math.radians(58)), spread=40.0)
+KEY_L = C.area_light('KeyL', size=(0.16, KLEN), energy=0.0, color=(0.9, 0.93, 1.0),
+                     loc=(-3.2, 18.5, 4.0), rot=(math.radians(90), 0, 0), spread=KSPREAD)
+KEY_R = C.area_light('KeyR', size=(0.3, KLEN), energy=0.0, color=(0.9, 0.93, 1.0),
+                     loc=(9.0, 24.0, 4.0), rot=(math.radians(90), 0, math.radians(58)), spread=KSPREAD)
 for L in (KEY_L, KEY_R, STRIP):
     L.visible_diffuse = False
 FILL = C.area_light('Fill', size=(80, 80), energy=0.0, color=(0.8, 0.85, 0.95), loc=(0, 40, 30), spread=180.0)
@@ -220,16 +226,19 @@ def state(t):
     if t < 6.0:
         v = C.clamp01((t - 4.25) / 1.7)
         STRIP.location = (C.lerp(-9.0, 7.0, C.ease_in_out_cubic(v)), 20.0, 3.6)
-        STRIP.data.energy = 650.0 * S(4.2, 4.5, t)
+        STRIP.data.energy = KG * 39.0 * S(4.2, 4.5, t)
     else:
         v = C.clamp01((t - 6.0) / 1.9)
         STRIP.location = (C.lerp(-5.5, 3.5, C.ease_in_out_cubic(v)), 26.2, 3.6)
-        STRIP.data.energy = 380.0
-    CARD.data.energy = 2600.0 * S(7.45, 7.95, t) ** 1.5
+        STRIP.data.energy = KG * 23.0
+    CARD.data.energy = CG * 520.0 * S(7.45, 7.95, t) ** 1.5
     RIM.data.energy = 900.0 * S(4.0, 5.0, t)
-    KEY_L.data.energy = 420.0 * S(4.15, 4.9, t)
-    KEY_R.data.energy = 650.0 * S(4.4, 5.4, t)
+    KEY_L.data.energy = KG * 25.0 * S(4.15, 4.9, t)
+    KEY_R.data.energy = KG * 39.0 * S(4.4, 5.4, t)
     KEY_L.location = (C.lerp(-3.4, -2.2, C.clamp01((t - 4.0) / 4.0)), 18.5, 4.0)
+    for L in (SWEEP, STRIP, CARD, RIM, FILL, KEY_L, KEY_R):     # look-dev: kill=Rim,Card,...
+        if L.name in KILL:
+            L.data.energy = 0.0
 
 
 def camera_for(t):
