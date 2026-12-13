@@ -35,7 +35,7 @@ SPEC = {'reels': dict(vcodec='h264', pix_fmt='yuv420p', acodec='aac'),
 BRIEF_COPY = {'T1': 'THE DIGITAL WORLD IS CROWDED.', 'T2': 'ATTENTION IS EARNED.', 'T3': 'ORDINARY IS EASY.',
               'T4': 'EXCELLENCE IS NOT.', 'T5': 'DIGITAL, REDEFINED.'}
 LIT = 40                      # a frame whose 20th-brightest pixel (8-bit) is under this has nothing lit
-INTENDED_BLACK = [(18.25, 19.0), (21.75, 23.2)]   # the pause; the fall to black before the mark
+INTENDED_BLACK = [(0.0, 0.5), (18.25, 19.0), (21.75, 23.2)]   # the opening darkness; the pause; the fall to black before the mark   # the pause; the fall to black before the mark
 
 
 def sh(cmd):
@@ -113,7 +113,7 @@ def textless_check(master, textless):
     for i, (a, b) in enumerate(zip(frames(master), frames(textless))):
         t = (i + 0.5) / FPS
         d = float(np.abs(a.astype(np.int16) - b.astype(np.int16)).mean())
-        if d > 0.6 and not any(x - 0.1 <= t <= y + 0.1 for x, y in sup):
+        if d > 0.6 and not any(x - 0.1 <= t <= y + 0.35 for x, y in sup):     # supers exit over ~0.3 s after 'out'
             diff_outside.append([i, round(d, 2)])
     return dict(frames_differing_outside_supers=diff_outside)
 

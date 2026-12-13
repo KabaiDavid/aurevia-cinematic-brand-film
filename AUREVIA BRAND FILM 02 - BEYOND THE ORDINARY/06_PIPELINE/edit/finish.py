@@ -219,7 +219,7 @@ def enc(path, codec):
     if codec == 'x265':
         v = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p10le',
              '-c:v', 'libx265', '-preset', 'slow', '-profile:v', 'main10',
-             '-x265-params', 'crf=12:aq-mode=3:keyint=48:colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited:log-level=error',
+             '-x265-params', 'crf=17:aq-mode=3:keyint=48:colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited:log-level=error',
              '-tag:v', 'hvc1', '-c:a', 'aac', '-b:a', '320k']
     else:
         # Instagram Reels: 1080x1920, H.264 High 4.2, 8-bit 4:2:0, 24 fps, AAC 48 kHz, fast-start
