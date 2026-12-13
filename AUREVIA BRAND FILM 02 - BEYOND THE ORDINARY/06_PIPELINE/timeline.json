@@ -1,0 +1,71 @@
+{
+ "_about": "Master timeline for BEYOND THE ORDINARY (AUREVIA brand film 02). Every renderer (Blender, web shots, type, score, finish) reads this file, so picture and sound stay locked to the same cues. Times are seconds; frame = round(t * fps).",
+ "title": "AUREVIA — BEYOND THE ORDINARY.",
+ "fps": 24,
+ "duration": 30.0,
+ "width": 1080,
+ "height": 1920,
+ "tempo_bpm": 120,
+ "scenes": [
+  {"id": "S01", "name": "THE CROWD", "start": 0.0, "end": 4.0},
+  {"id": "S02", "name": "THE DIFFERENCE", "start": 4.0, "end": 8.0},
+  {"id": "S03", "name": "THE EXPERIENCE", "start": 8.0, "end": 16.0},
+  {"id": "S04", "name": "THE CRAFT", "start": 16.0, "end": 22.0},
+  {"id": "S05", "name": "THE BRAND REVEAL", "start": 22.0, "end": 30.0}
+ ],
+ "shots": [
+  {"id": "S01", "src": "cg", "plate": "FIELD", "cam": "wide", "start": 0.0, "end": 4.0,
+   "note": "Darkness. A silver horizon emerges behind an endless field of identical graphite columns; a line of light sweeps across thousands of identical tops."},
+  {"id": "S02-A", "src": "cg", "plate": "FIELD", "cam": "low", "start": 4.0, "end": 6.0,
+   "note": "Eye level with the crowd. One column, machined in mirror-polished steel, rises out of the field; the light finds only it."},
+  {"id": "S02-B", "src": "cg", "plate": "FIELD", "cam": "macro", "start": 6.0, "end": 8.0,
+   "note": "Macro along its machined edge; the field is reflected in its faces; a line of light runs across the face and carries the picture into the work."},
+  {"id": "S03-A", "src": "web", "capture": "s03a_wildswann", "start": 8.0, "end": 10.0, "industry": "luxury hospitality"},
+  {"id": "S03-B", "src": "web", "capture": "s03b_8020_mobile", "start": 10.0, "end": 11.0, "industry": "restaurants"},
+  {"id": "S03-C", "src": "web", "capture": "s03c_grind", "start": 11.0, "end": 12.0, "industry": "restaurants"},
+  {"id": "S03-D", "src": "web", "capture": "s03d_garage", "start": 12.0, "end": 14.0, "industry": "automotive (the car sculpture of a former auto-service garage)"},
+  {"id": "S03-E", "src": "web", "capture": "s03e_aurevia_process", "start": 14.0, "end": 16.0, "industry": "premium business (AUREVIA's own site)"},
+  {"id": "S04-A", "src": "web", "capture": "s04a_molly_pour", "start": 16.0, "end": 17.25, "craft": "WebGL pint that pours with the scroll"},
+  {"id": "S04-B", "src": "web", "capture": "s04b_seviche_lime", "start": 17.25, "end": 18.25, "craft": "ray-traced lime that turns to the pointer"},
+  {"id": "S04-P", "src": "black", "start": 18.25, "end": 19.0, "note": "The pause."},
+  {"id": "S04-C", "src": "web", "capture": "s04c_aurevia_lens", "start": 19.0, "end": 22.0, "craft": "AUREVIA's real-time 3D lens, answering the pointer"},
+  {"id": "S05", "src": "cg+logo", "plate": "MARK", "start": 22.0, "end": 30.0,
+   "note": "Black. The AUREVIA mark, machined in steel, is drawn out of the dark by a moving line of silver light; its line of light ignites; it resolves into the exact logo lockup."}
+ ],
+ "type": [
+  {"id": "T1", "lines": ["THE DIGITAL WORLD", "IS CROWDED."], "in": 1.05, "out": 3.7, "style": "statement"},
+  {"id": "T2", "lines": ["ATTENTION", "IS EARNED."], "in": 4.55, "out": 7.35, "style": "statement"},
+  {"id": "T3", "lines": ["ORDINARY IS EASY."], "in": 16.3, "out": 18.25, "cut": true, "style": "plain"},
+  {"id": "T4", "lines": ["EXCELLENCE", "IS NOT."], "in": 19.0, "out": 21.75, "style": "hero"},
+  {"id": "T5", "lines": ["DIGITAL, REDEFINED."], "in": 27.95, "out": 30.0, "style": "endline"}
+ ],
+ "logo": {
+  "cg_until": 26.0,
+  "dissolve": [25.55, 26.0],
+  "lockup_form": [26.15, 27.25],
+  "wordmark_in": [26.95, 27.8],
+  "sub_in": [27.2, 27.95],
+  "sheen": [28.6, 29.55],
+  "hold_until": 30.0
+ },
+ "sound_cues": {
+  "horizon": 0.25,
+  "sweep": 0.6,
+  "s02_hit": 4.0,
+  "rise": [4.0, 7.0],
+  "glint": 4.7,
+  "macro_cut": 6.0,
+  "light_wipe": 7.75,
+  "s03_downbeat": 8.0,
+  "web_cuts": [10.0, 11.0, 12.0, 14.0],
+  "s04_hit": 16.0,
+  "craft_cut": 17.25,
+  "pause": 18.25,
+  "excellence": 19.0,
+  "to_black": 21.75,
+  "mark_light": 22.6,
+  "mark_ignition": 24.0,
+  "lockup": 26.15,
+  "end": 30.0
+ }
+}

@@ -1,0 +1,10 @@
+[
+ {"name": "s03a_wildswann", "shot": "S03-A", "url": "https://wild-swann-premium.pages.dev/", "device": "desktop", "preroll_ms": 2600, "duration_ms": 2125, "scroll": [[0, 5250], [2125, 5950]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "s03b_8020_mobile", "shot": "S03-B", "url": "https://8020-at-kaelins.pages.dev/", "device": "mobile", "preroll_ms": 2600, "duration_ms": 1125, "scroll": [[0, 0], [200, 0], [1125, 170]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "s03c_grind", "shot": "S03-C", "url": "https://grind-burger-kitchen.pages.dev/", "device": "desktop", "preroll_ms": 2600, "duration_ms": 1125, "scroll": [[0, 60], [1125, 760]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "s03d_garage", "shot": "S03-D", "url": "https://garage-on-market.pages.dev/", "device": "desktop", "preroll_ms": 2600, "duration_ms": 2125, "scroll": [[0, 7150], [2125, 7800]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "s03e_aurevia_process", "shot": "S03-E", "url": "https://aurevia-website.pages.dev/?tier=high", "device": "desktop", "preroll_ms": 3600, "duration_ms": 2125, "scroll": [[0, 14820], [2125, 15180]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "s04a_molly_pour", "shot": "S04-A", "url": "https://molly-malones-premium-website.pages.dev/", "device": "desktop", "preroll_ms": 2600, "duration_ms": 1375, "scroll": [[0, 4000], [1375, 5150]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "s04b_seviche_lime", "shot": "S04-B", "url": "https://seviche-premium-website.pages.dev/", "device": "desktop", "preroll_ms": 2600, "duration_ms": 1125, "scroll": [[0, 3950]], "mouse": [[-2600, 1250, 250], [0, 1250, 250], [1125, 250, 720]], "out_fps": 24, "subframes": 8, "samples": 4},
+ {"name": "s04c_aurevia_lens", "shot": "S04-C", "url": "https://aurevia-website.pages.dev/?tier=high", "device": "desktop", "preroll_ms": 3600, "duration_ms": 3125, "scroll": [[0, 0]], "mouse": [[-3600, 1350, 140], [0, 1350, 140], [1600, 760, 560], [3125, 1180, 820]], "out_fps": 24, "subframes": 8, "samples": 4}
+]
