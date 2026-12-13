@@ -1,5 +1,5 @@
 {
- "_about": "Master timeline for BEYOND THE ORDINARY (AUREVIA brand film 02). Every renderer (Blender, web shots, type, score, finish) reads this file, so picture and sound stay locked to the same cues. Times are seconds; frame = round(t * fps).",
+ "_about": "Master timeline for BEYOND THE ORDINARY (AUREVIA brand film 02), version 2 (the final revision). Every renderer (Blender, showcase, type, score, finish) reads this file, so picture and sound stay locked to the same cues. Times are seconds; frame = round(t * fps). Version 1 is reproducible from commit c1260c6.",
  "title": "AUREVIA — BEYOND THE ORDINARY.",
  "fps": 24,
  "duration": 30.0,
@@ -7,65 +7,244 @@
  "height": 1920,
  "tempo_bpm": 120,
  "scenes": [
-  {"id": "S01", "name": "THE CROWD", "start": 0.0, "end": 4.0},
-  {"id": "S02", "name": "THE DIFFERENCE", "start": 4.0, "end": 8.0},
-  {"id": "S03", "name": "THE EXPERIENCE", "start": 8.0, "end": 16.0},
-  {"id": "S04", "name": "THE CRAFT", "start": 16.0, "end": 22.0},
-  {"id": "S05", "name": "THE BRAND REVEAL", "start": 22.0, "end": 30.0}
+  {
+   "id": "S01",
+   "name": "THE CROWD",
+   "start": 0.0,
+   "end": 4.0
+  },
+  {
+   "id": "S02",
+   "name": "THE DIFFERENCE",
+   "start": 4.0,
+   "end": 8.0
+  },
+  {
+   "id": "S03",
+   "name": "THE WORK",
+   "start": 8.0,
+   "end": 15.0
+  },
+  {
+   "id": "S04",
+   "name": "THE EXPERIENCE",
+   "start": 15.0,
+   "end": 21.0
+  },
+  {
+   "id": "S05",
+   "name": "THE BRAND REVEAL",
+   "start": 21.0,
+   "end": 30.0
+  }
  ],
  "shots": [
-  {"id": "S01", "src": "cg", "plate": "FIELD", "cam": "wide", "start": 0.0, "end": 4.0,
-   "note": "Darkness. A silver horizon emerges behind an endless field of identical graphite columns; a line of light sweeps across thousands of identical tops."},
-  {"id": "S02-A", "src": "cg", "plate": "FIELD", "cam": "low", "start": 4.0, "end": 6.0,
-   "note": "Eye level with the crowd. One column, machined in mirror-polished steel, rises out of the field; the light finds only it."},
-  {"id": "S02-B", "src": "cg", "plate": "FIELD", "cam": "macro", "start": 6.0, "end": 8.0,
-   "note": "Macro along its machined edge; the field is reflected in its faces; a line of light runs across the face and carries the picture into the work."},
-  {"id": "S03-A", "src": "web", "capture": "s03a_wildswann", "start": 8.0, "end": 10.0, "industry": "luxury hospitality"},
-  {"id": "S03-B", "src": "web", "capture": "s03b_8020_mobile", "start": 10.0, "end": 11.0, "industry": "restaurants"},
-  {"id": "S03-C", "src": "web", "capture": "s03c_grind", "start": 11.0, "end": 12.0, "industry": "restaurants"},
-  {"id": "S03-D", "src": "web", "capture": "s03d_garage", "start": 12.0, "end": 14.0, "industry": "automotive (the car sculpture of a former auto-service garage)"},
-  {"id": "S03-E", "src": "web", "capture": "s03e_aurevia_process", "start": 14.0, "end": 16.0, "industry": "premium business (AUREVIA's own site)"},
-  {"id": "S04-A", "src": "web", "capture": "s04a_molly_pour", "start": 16.0, "end": 17.25, "craft": "WebGL pint that pours with the scroll"},
-  {"id": "S04-B", "src": "web", "capture": "s04b_seviche_lime", "start": 17.25, "end": 18.25, "craft": "ray-traced lime that turns to the pointer"},
-  {"id": "S04-P", "src": "black", "start": 18.25, "end": 19.0, "note": "The pause."},
-  {"id": "S04-C", "src": "web", "capture": "s04c_aurevia_lens", "start": 19.0, "end": 22.0, "craft": "AUREVIA's real-time 3D lens, answering the pointer"},
-  {"id": "S05", "src": "cg+logo", "plate": "MARK", "start": 22.0, "end": 30.0,
-   "note": "Black. The AUREVIA mark, machined in steel, is drawn out of the dark by a moving line of silver light; its line of light ignites; it resolves into the exact logo lockup."}
+  {
+   "id": "S01",
+   "src": "cg",
+   "plate": "FIELD",
+   "cam": "wide",
+   "start": 0.0,
+   "end": 4.0,
+   "note": "Darkness. A silver horizon emerges behind an endless field of identical graphite columns; a line of light sweeps across thousands of identical tops."
+  },
+  {
+   "id": "S02-A",
+   "src": "cg",
+   "plate": "FIELD",
+   "cam": "low",
+   "start": 4.0,
+   "end": 6.0,
+   "note": "Eye level with the crowd. One column, machined in mirror-polished steel, rises out of the field; the light finds only it."
+  },
+  {
+   "id": "S02-B",
+   "src": "cg",
+   "plate": "FIELD",
+   "cam": "macro",
+   "start": 6.0,
+   "end": 8.0,
+   "note": "Macro along its machined edge; the field is reflected in its faces; a line of light runs across the face and carries the picture into the work."
+  },
+  {
+   "id": "S03-A",
+   "src": "web2",
+   "start": 8.0,
+   "end": 9.75,
+   "site": "Wild Swann",
+   "industry": "luxury hospitality",
+   "note": "complete desktop and mobile hero"
+  },
+  {
+   "id": "S03-B",
+   "src": "web2",
+   "start": 9.75,
+   "end": 11.5,
+   "site": "Garage on Market",
+   "industry": "automotive (a bar in a former auto-service garage)",
+   "note": "complete desktop and mobile hero"
+  },
+  {
+   "id": "S03-C",
+   "src": "web2",
+   "start": 11.5,
+   "end": 13.25,
+   "site": "Seviche",
+   "industry": "restaurants",
+   "note": "complete desktop and mobile hero"
+  },
+  {
+   "id": "S03-D",
+   "src": "web2",
+   "start": 13.25,
+   "end": 15.0,
+   "site": "Varanese",
+   "industry": "restaurants / fine dining",
+   "note": "complete desktop and mobile hero"
+  },
+  {
+   "id": "S04-A",
+   "src": "web2",
+   "start": 15.0,
+   "end": 17.5,
+   "site": "AUREVIA",
+   "note": "the real-time 3D lens hero on the phone; a fast scroll hands over to the interactive 3D surface (16.5)"
+  },
+  {
+   "id": "S04-P",
+   "src": "black",
+   "start": 17.5,
+   "end": 18.5,
+   "note": "The pause: ORDINARY IS EASY. on black, in silence."
+  },
+  {
+   "id": "S04-C",
+   "src": "web2",
+   "start": 18.5,
+   "end": 21.0,
+   "site": "AUREVIA",
+   "note": "the desktop hero, its 3D lens answering the pointer; EXCELLENCE IS NEVER ORDINARY. above it"
+  },
+  {
+   "id": "S05",
+   "src": "cg+logo",
+   "plate": "MARK",
+   "start": 21.0,
+   "end": 30.0,
+   "note": "Black. The AUREVIA mark, machined in steel, is drawn out of the dark by a moving line of silver light; its line of light ignites; it resolves into the exact logo lockup."
+  }
  ],
  "type": [
-  {"id": "T1", "lines": ["THE DIGITAL WORLD", "IS CROWDED."], "in": 1.05, "out": 3.7, "style": "statement"},
-  {"id": "T2", "lines": ["ATTENTION", "IS EARNED."], "in": 4.55, "out": 7.35, "style": "statement"},
-  {"id": "T3", "lines": ["ORDINARY IS EASY."], "in": 16.3, "out": 18.25, "cut": true, "style": "plain"},
-  {"id": "T4", "lines": ["EXCELLENCE", "IS NOT."], "in": 19.0, "out": 21.75, "style": "hero"},
-  {"id": "T5", "lines": ["DIGITAL, REDEFINED."], "in": 27.95, "out": 30.0, "style": "endline"}
+  {
+   "id": "T1",
+   "lines": [
+    "THE DIGITAL WORLD",
+    "IS CROWDED."
+   ],
+   "in": 1.05,
+   "out": 3.7,
+   "style": "statement"
+  },
+  {
+   "id": "T2",
+   "lines": [
+    "ATTENTION",
+    "IS EARNED."
+   ],
+   "in": 4.55,
+   "out": 7.35,
+   "style": "statement"
+  },
+  {
+   "id": "T3",
+   "lines": [
+    "ORDINARY IS EASY."
+   ],
+   "in": 17.62,
+   "out": 18.5,
+   "cut": true,
+   "style": "plain"
+  },
+  {
+   "id": "T4",
+   "lines": [
+    "EXCELLENCE",
+    "IS NEVER",
+    "ORDINARY."
+   ],
+   "in": 18.5,
+   "out": 20.5,
+   "style": "hero"
+  },
+  {
+   "id": "T5",
+   "lines": [
+    "DIGITAL. REDEFINED."
+   ],
+   "in": 26.95,
+   "out": 30.0,
+   "style": "endline"
+  }
  ],
  "logo": {
-  "cg_until": 26.0,
-  "dissolve": [25.55, 26.0],
-  "lockup_form": [26.15, 27.25],
-  "wordmark_in": [26.95, 27.8],
-  "sub_in": [27.2, 27.95],
-  "sheen": [28.6, 29.55],
+  "cg_until": 25.0,
+  "dissolve": [
+   24.55,
+   25.0
+  ],
+  "lockup_form": [
+   25.15,
+   26.25
+  ],
+  "wordmark_in": [
+   25.95,
+   26.8
+  ],
+  "sub_in": [
+   26.2,
+   26.95
+  ],
+  "sheen": [
+   27.7,
+   28.75
+  ],
+  "fade_to_black": [
+   28.85,
+   29.85
+  ],
   "hold_until": 30.0
  },
  "sound_cues": {
   "horizon": 0.25,
   "sweep": 0.6,
   "s02_hit": 4.0,
-  "rise": [4.0, 7.0],
+  "rise": [
+   4.0,
+   7.0
+  ],
   "glint": 4.7,
   "macro_cut": 6.0,
   "light_wipe": 7.75,
   "s03_downbeat": 8.0,
-  "web_cuts": [10.0, 11.0, 12.0, 14.0],
-  "s04_hit": 16.0,
-  "craft_cut": 17.25,
-  "pause": 18.25,
-  "excellence": 19.0,
-  "to_black": 21.75,
-  "mark_light": 22.6,
-  "mark_ignition": 24.0,
-  "lockup": 26.15,
+  "web_cuts": [
+   9.75,
+   11.5,
+   13.25
+  ],
+  "s04_hit": 15.0,
+  "scroll_whip": 16.5,
+  "pause": 17.5,
+  "excellence": 18.5,
+  "to_black": 20.75,
+  "mark_start": 21.0,
+  "mark_light": 21.6,
+  "mark_ignition": 23.0,
+  "lockup": 25.15,
+  "fade_out": [
+   28.6,
+   29.95
+  ],
   "end": 30.0
- }
+ },
+ "version": 2
 }

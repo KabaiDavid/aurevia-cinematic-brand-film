@@ -24,8 +24,9 @@ const FPS = TL.fps, NF = Math.round(TL.duration * FPS);
 // Layout (CSS px of the 1080×1920 frame). Instagram Reels covers the top ~14 % and the
 // bottom ~35 % with its UI: type sits between 17 % and 60 % of the height.
 //  T1  in the black sky above the silver horizon · T2 above the rising steel column
-//  T3  low-key, high in the dark above the craft · T4 high over the lens macro · T5 under the lockup
-const TOP = { T1: 352, T2: 352, T3: 290, T4: 380, T5: 1010 };
+//  T3  alone on black, at the optical centre · T4 in the black above AUREVIA's floating hero screen
+//  T5  under the lockup; lockup + T5 are centred on the frame as one group
+const TOP = { T1: 352, T2: 352, T3: 918, T4: 300, T5: 1036 };
 const cues = TL.type.map((c) => ({ ...c, top: TOP[c.id] }));
 
 // the CG mark's viewBox on screen at its held frame (written by blender/s05_mark.py)
@@ -50,7 +51,7 @@ function visible(mode, t) {
   const ok = await page.evaluate(() => [document.fonts.check("600 58px 'Mona Sans'"), document.fonts.check("400 8px 'Martian Mono'")]);
   if (!ok.every(Boolean)) throw new Error('brand fonts failed to load');
   const info = await page.evaluate((cfg) => window.setup(cfg),
-    { cues, logo: { ...TL.logo }, cgRect, logoWidth: 676, logoCenterY: 888 });
+    { cues, logo: { ...TL.logo }, cgRect, logoWidth: 840, logoCenterY: 900 });
   console.log('layout', JSON.stringify(info));
 
   fs.mkdirSync(OUTROOT, { recursive: true });
@@ -63,7 +64,7 @@ function visible(mode, t) {
   for (const mode of modes) {
     const out = path.join(OUTROOT, `${mode}${PREVIEW ? '_preview' : ''}`);
     fs.mkdirSync(out, { recursive: true });
-    const frames = FRAMES || (PREVIEW ? [30, 40, 50, 80, 112, 125, 160, 400, 420, 440, 460, 462, 480, 500, 520, 615, 625, 632, 640, 650, 662, 680, 700, 719] : [...Array(NF).keys()]);
+    const frames = FRAMES || (PREVIEW ? [50, 125, 425, 432, 440, 446, 452, 458, 470, 490, 590, 600, 606, 615, 630, 650, 668, 680, 700, 710, 719] : [...Array(NF).keys()]);
     let n = 0;
     for (const f of frames) {
       const t = f / FPS;

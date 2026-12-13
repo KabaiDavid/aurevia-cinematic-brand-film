@@ -9,15 +9,18 @@ cinematic electronic in A minor, built like a luxury-automotive spot: restraint 
                       micro-clicks thickening (the crowd); a silver sweep of air with the light
   S02  the difference the crowd stops dead on the 4.0 hit; one clear metallic tone answers the
                       light on the steel; the rise is a slow mechanical lift; a pulse begins
-  S03  the experience a precise 120 BPM pulse: sub kick, muted plucked motif, bass, 16th ticks;
-                      Am9 → Fmaj9 → Cmaj7 → G6; a soft shutter accent on every picture cut
-  S04  the craft      the groove tightens, then stops: true silence for the pause (18.25–19.0);
-                      EXCELLENCE IS NOT. lands on a deep impact and a wide F(add9)/A chord
-  S05  the reveal     a low drone; the silver line crossing the mark; on 24.0 the AUREVIA brand
-                      sound (sub boom, struck steel, a pure electric tone for the line of light);
-                      the lockup resolves on A major add9, ringing to the end
+  S03  the work       a precise 120 BPM pulse: sub kick, muted plucked motif, bass, 16th ticks;
+                      Am9 → Fmaj9 → Cmaj7 → G6, one chord per site; a soft shutter accent on every cut
+  S04  the experience the groove tightens on AUREVIA's own site (an air whip with the fast scroll),
+                      then stops: true silence under ORDINARY IS EASY. (17.5–18.5);
+                      EXCELLENCE IS NEVER ORDINARY. lands on a deep impact and a wide F(add9)/A chord
+  S05  the reveal     a low drone; the silver line crossing the mark; on 23.0 the AUREVIA brand
+                      sound, kept subtle (a soft sub bloom, struck steel, a pure tone for the line of
+                      light); the lockup resolves on A major add9 and fades with the picture
 
-usage: python3 score.py   → 02_AUDIO/BEYOND_THE_ORDINARY_30s_MIX_48k24.wav, stems, loudness report
+Version 2 (the final revision) writes BEYOND_THE_ORDINARY_V2_30s_*; version 1's files are kept.
+
+usage: python3 score.py   → 02_AUDIO/BEYOND_THE_ORDINARY_V2_30s_MIX_48k24.wav, stems, loudness report
 """
 import json
 import os
@@ -35,6 +38,7 @@ DUR = TL['duration']
 Q = TL['sound_cues']
 L = TL['logo']
 BEAT = 60.0 / TL['tempo_bpm']
+S.NAME = 'BEYOND_THE_ORDINARY_V2'
 SEED = 20261213
 
 
@@ -128,10 +132,10 @@ def arrange():
     # ── S03 · the experience (8–16): the pulse ──
     t0 = Q['s03_downbeat']
     X.add(t0, impact(0.55, 2.5, metal_f=hz('A2')), 0.32, hall=0.3)
-    chords = [(8.0, 10.0, ['A2', 'E3', 'G3', 'B3', 'C4'], 'A1'),
-              (10.0, 12.0, ['F2', 'C3', 'E3', 'G3', 'A3'], 'F1'),
-              (12.0, 14.0, ['C3', 'G3', 'B3', 'D4', 'E4'], 'C2'),
-              (14.0, 16.0, ['G2', 'D3', 'E3', 'B3', 'D4'], 'G1')]
+    cuts = [t0] + list(Q['web_cuts']) + [Q['s04_hit']]                       # one chord per site
+    voicings = [(['A2', 'E3', 'G3', 'B3', 'C4'], 'A1'), (['F2', 'C3', 'E3', 'G3', 'A3'], 'F1'),
+                (['C3', 'G3', 'B3', 'D4', 'E4'], 'C2'), (['G2', 'D3', 'E3', 'B3', 'D4'], 'G1')]
+    chords = [(cuts[i], cuts[i + 1], v[0], v[1]) for i, v in enumerate(voicings)]
     motif = [0, 2, 4, 3, 1, 4, 2, 3]                                       # indexes into each chord (upper voices)
     for a, b, notes, root in chords:
         M.add(a, pad(notes, b - a + 0.15, att=0.08, rel=0.25, cutoff=900, cut_end=1700, voices=4, detune=7), 0.36, hall=0.35)
@@ -140,19 +144,20 @@ def arrange():
             nm = nm[:-1] + str(int(nm[-1]) + 1)
             M.add(t, pluck(nm, 0.3, bright=0.55 + 0.25 * (k % 4 == 0)), 0.11, 0.45 * (1 if k % 2 else -1), hall=0.3)
             D.add(t, S.bass_note(root, 0.24), 0.16 * (1.0 if k % 2 == 0 else 0.7))
-    for t in np.arange(t0, 16.0 - 1e-6, BEAT):
+    s4 = Q['s04_hit']
+    for t in np.arange(t0, s4 - 1e-6, BEAT):
         D.add(t, kick(0.5), 0.3)
-    for t in np.arange(t0, 16.0 - 1e-6, BEAT / 4):
+    for t in np.arange(t0, s4 - 1e-6, BEAT / 4):
         on8 = abs(((t - t0) / (BEAT / 2)) % 1) < 1e-6
         D.add(t, tick(), 0.03 if on8 else 0.016, 0.3 * np.sin(t * 5), room=0.25)
-    for t in np.arange(t0 + BEAT / 2, 16.0 - 1e-6, BEAT):
+    for t in np.arange(t0 + BEAT / 2, s4 - 1e-6, BEAT):
         D.add(t, S.hat(False), 0.05, -0.2, room=0.3)
     for c in Q['web_cuts']:                                                # a soft shutter on every picture cut
         X.add(c - 0.12, whoosh(0.3, 900, 5200, -0.4, 0.4), 0.05, hall=0.2)
         X.add(c, tick(), 0.05, 0.0, hall=0.3)
-    X.add(14.8, riser(1.2, 300, 8000, tone=('E3', 'E4'), curve=2.5), 0.06, hall=0.4)
+    X.add(s4 - 1.2, riser(1.2, 300, 8000, tone=('E3', 'E4'), curve=2.5), 0.06, hall=0.4)
 
-    # ── S04 · the craft (16–22) ──
+    # ── S04 · the experience (15–21) ──
     h4 = Q['s04_hit']
     X.add(h4, impact(0.8, 2.5, metal_f=hz('F2')), 0.45, hall=0.35)
     pause = Q['pause']
@@ -165,8 +170,7 @@ def arrange():
         D.add(t, kick(0.45), 0.34)
     for t in np.arange(h4, pause - 1e-6, BEAT / 4):
         D.add(t, tick(), 0.028, 0.3 * np.sin(t * 5))
-    X.add(Q['craft_cut'] - 0.1, whoosh(0.25, 1200, 6000, 0.4, -0.4), 0.05)
-    X.add(Q['craft_cut'], tick(), 0.05)
+    X.add(Q['scroll_whip'] - 0.14, whoosh(0.3, 900, 7500, -0.2, 0.3), 0.07, hall=0.2)     # the fast scroll
     X.add(pause - 0.9, riser(0.9, 500, 10000, curve=3.0), 0.07)
     for bus in (M, D, X):                                                  # the pause: true silence (enforced after mastering too)
         bus.gate_at = pause
@@ -180,15 +184,16 @@ def arrange():
     BR.add(Q['to_black'] - 0.2, whoosh(0.7, 2500, 400, 0.3, -0.3), 0.06, hall=0.4)
 
     # ── S05 · the reveal (22–30) ──
-    BR.add(21.6, sub(hz('A0'), 8.4, att=1.0, rel=0.8, sat=1.3), 0.55)
-    BR.add(22.0, pad(['A1', 'E2', 'A2'], 2.2, att=1.0, rel=0.3, cutoff=200, cut_end=380, voices=4, detune=6), 0.35, hall=0.5)
+    m0 = Q['mark_start']
+    BR.add(m0 - 0.4, sub(hz('A0'), DUR - m0 + 0.4, att=1.0, rel=0.8, sat=1.3), 0.5)
+    BR.add(m0, pad(['A1', 'E2', 'A2'], 2.2, att=1.0, rel=0.3, cutoff=200, cut_end=380, voices=4, detune=6), 0.35, hall=0.5)
     BR.add(Q['mark_light'], air_sweep(2.1, 900, 8000, -0.85, 0.85), 0.085, hall=0.6)
     BR.add(Q['mark_light'] + 0.9, metal(hz('E6'), 2.6, 1.2, ratios=BELL, bright=0.4, strike=0.0) * env_ar(2.6, 0.4, 1.4), 0.025, 0.4, hall=0.7)
     BR.add(Q['mark_ignition'] - 0.7, reverse_swell(0.7), 0.13)
     ig = Q['mark_ignition']
     # the AUREVIA brand sound: boom, struck steel, the line of light
-    BR.add(ig, sub(hz('A1'), 4.0, att=0.008, decay=1.5, rel=0.5, sat=1.8, drop=0.35, drop_t=0.07), 0.95)
-    BR.add(ig, taiko(55, 3.0, 0.9, snap=0.25), 0.5, hall=0.5)
+    BR.add(ig, sub(hz('A1'), 4.0, att=0.02, decay=1.5, rel=0.5, sat=1.5, drop=0.3, drop_t=0.08), 0.78)     # subtle: a bloom, not a blow
+    BR.add(ig, taiko(55, 3.0, 0.9, snap=0.15), 0.28, hall=0.55)
     BR.add(ig, metal(hz('A3'), 4.5, 2.2, bright=0.5, strike=0.2), 0.11, 0.0, hall=0.6)
     BR.add(ig, metal(hz('E5'), 3.5, 1.5, ratios=BELL, bright=0.45, strike=0.05), 0.05, 0.25, hall=0.7)
     BR.add(ig + 0.02, line_tone(2.2, hz('E6')), 0.045, -0.2, hall=0.6)
@@ -202,14 +207,14 @@ def arrange():
     BR.add(TL['type'][-1]['in'] + 0.1, metal(hz('E6'), 2.0, 0.8, ratios=BELL, bright=0.4, strike=0.03), 0.022, 0.2, hall=0.7)
     s0, s1 = L['sheen']
     BR.add(s0, whoosh(s1 - s0, 2600, 9500, -0.75, 0.75), 0.06, hall=0.5)
-    BR.fader = [(0, 0), (26.5, 0), (DUR - 1.2, -4), (DUR, -4)]
-    BR.fade = (DUR - 1.0, DUR - 0.03)
+    BR.fader = [(0, 0), (L['lockup_form'][1], 0), (Q['fade_out'][0], -3), (DUR, -3)]
+    BR.fade = tuple(Q['fade_out'])                                         # with the picture's fade to black
     return B
 
 
 def finish(B):
     """synth.finish: music, drums and sfx are gated at the pause (render tails included);
-    the mix is true digital silence from the pause to EXCELLENCE IS NOT."""
+    the mix is true digital silence from the pause to EXCELLENCE IS NEVER ORDINARY."""
     return S.finish(B, DUR, 'master_30s', silence=(Q['pause'], Q['excellence']))
 
 

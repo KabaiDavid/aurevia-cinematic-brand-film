@@ -2,19 +2,20 @@
 
 Reads timeline.json and the layers in work/:
   work/render/FIELD   Cycles plate, S01–S02 (16-bit PNG 1080x1920; three cameras, cut in the render)
-  work/render/WEB     the filmed websites, one folder per shot (16-bit PNG 1080x1920)
-  work/render/MARK    Cycles plate, S05 22.0–26.0 s (16-bit PNG 1080x1920)
+  work/render/WEB2    the website showcase, one folder per shot (16-bit PNG 1080x1920; edit/showcase.py)
+  work/render/MARK    Cycles plate, S05 21.0–25.0 s (16-bit PNG 1080x1920)
   work/type/supers, work/type/logo   transparent 2160x3840 layers (downsampled here: supersampled edges)
 and the mix in 02_AUDIO. Each frame is finished in linear light (highlight bloom, a soft
 shoulder, vignette), the 8.0 s light wipe and the fades are built here, type and logo go on
 top, fine grain glues it together, and the frames are piped straight into the encoders.
 
 usage: python3 finish.py [encode] [preview=f,f,...] [stills]
-  encode    01_FINAL_EXPORTS/AUREVIA_BEYOND_THE_ORDINARY_30s_REELS_1080x1920_H264.mp4   (Instagram upload)
-            01_FINAL_EXPORTS/AUREVIA_BEYOND_THE_ORDINARY_30s_MASTER_1080x1920_H265_10bit.mp4
-            01_FINAL_EXPORTS/AUREVIA_BEYOND_THE_ORDINARY_30s_TEXTLESS_1080x1920_H265_10bit.mp4
+  encode    01_FINAL_EXPORTS/V2_FINAL_REVISION/AUREVIA_BEYOND_THE_ORDINARY_V2_30s_FINAL_1080x1920_H264.mp4
+            01_FINAL_EXPORTS/V2_FINAL_REVISION/AUREVIA_BEYOND_THE_ORDINARY_V2_30s_TEXTLESS_1080x1920_H264.mp4
+            01_FINAL_EXPORTS/V2_FINAL_REVISION/AUREVIA_BEYOND_THE_ORDINARY_V2_30s_PREVIEW_720x1280_H264.mp4
+            (version 1's files in 01_FINAL_EXPORTS/ are never touched)
   preview=  finished JPG stills of those frames → work/finish_preview/
-  stills    16-bit PNG key frames → 03_SCENE_ASSETS/stills/
+  stills    16-bit PNG key frames → 03_SCENE_ASSETS/stills_v2/
 """
 import json
 import os
@@ -33,12 +34,13 @@ TL = json.load(open(os.path.join(PIPE, 'timeline.json')))
 FPS = TL['fps']
 W, H = TL['width'], TL['height']
 N = int(round(TL['duration'] * FPS))
-EXPORTS = os.path.join(ROOT, '01_FINAL_EXPORTS')
-AUDIO = os.path.join(ROOT, '02_AUDIO', 'BEYOND_THE_ORDINARY_30s_MIX_48k24.wav')
-NAME = 'AUREVIA_BEYOND_THE_ORDINARY_30s'
-OUTPUTS = {'reels': f'{NAME}_REELS_1080x1920_H264.mp4',
-           'master': f'{NAME}_MASTER_1080x1920_H265_10bit.mp4',
-           'textless': f'{NAME}_TEXTLESS_1080x1920_H265_10bit.mp4'}
+# Version 2 (the final revision) is written beside version 1, never over it.
+EXPORTS = os.path.join(ROOT, '01_FINAL_EXPORTS', 'V2_FINAL_REVISION')
+AUDIO = os.path.join(ROOT, '02_AUDIO', 'BEYOND_THE_ORDINARY_V2_30s_MIX_48k24.wav')
+NAME = 'AUREVIA_BEYOND_THE_ORDINARY_V2_30s'
+OUTPUTS = {'final': f'{NAME}_FINAL_1080x1920_H264.mp4',
+           'textless': f'{NAME}_TEXTLESS_1080x1920_H264.mp4',
+           'preview': f'{NAME}_PREVIEW_720x1280_H264.mp4'}
 
 
 def fr(t):
@@ -57,8 +59,9 @@ SHOTS = TL['shots']
 L = TL['logo']
 Q = TL['sound_cues']
 WIPE = (7.80, 8.14)            # the line of light that carries S02 into S03
-TO_BLACK = (Q['to_black'] - 0.15, 22.0)
-MARK_START = 22.0
+MARK_START = Q['mark_start']
+TO_BLACK = (Q['to_black'] - 0.15, MARK_START)
+END_FADE = tuple(L['fade_to_black'])
 
 # ---------------------------------------------------------------- grade
 GRADE = {'cg': dict(bloom=0.30, lift=0.0), 'web': dict(bloom=0.10, lift=0.0)}
@@ -66,8 +69,6 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 _u, _v = (xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)
 VIGNETTE = (1 - 0.30 * np.clip((_u ** 2 * 0.9 + _v ** 2 * 0.55) ** 1.25, 0, 1))[..., None].astype(np.float32)
 DIAG = ((xx * 0.78 + yy * 0.42) / (W * 0.78 + H * 0.42)).astype(np.float32)        # 0 top-left → 1 bottom-right
-TOPSHADE = (1 - 0.45 * np.clip(1 - (yy / H) / 0.42, 0, 1) ** 1.6)[..., None].astype(np.float32)
-LENSSHADE = (1 - 0.72 * np.clip(1 - (yy / H) / 0.50, 0, 1) ** 1.15)[..., None].astype(np.float32)   # EXCELLENCE over the chrome
 del yy, xx, _u, _v
 
 
@@ -117,9 +118,9 @@ def plate(s, f):
         return None, None
     if s['src'] == 'cg':
         return to_lin(load(os.path.join(WORK, 'render', 'FIELD', f'f{f:04d}.png'))), 'cg'
-    if s['src'] == 'web':
+    if s['src'] == 'web2':
         i = max(0, f - fr(s['start']))
-        return to_lin(load(os.path.join(WORK, 'render', 'WEB', s['id'], f'f{i:04d}.png'))), 'web'
+        return to_lin(load(os.path.join(WORK, 'render', 'WEB2', s['id'], f'f{i:04d}.png'))), 'web'
     if s['src'] == 'cg+logo':
         k = f - fr(MARK_START)
         if k > 96:
@@ -156,15 +157,10 @@ def picture(f):
         out = wl * m + cl * (1 - m)
         band = np.exp(-((DIAG - pos) / 0.022) ** 2)[..., None] + 0.35 * np.exp(-((DIAG - pos) / 0.09) ** 2)[..., None]
         out = out + band * np.array([1.6, 1.68, 1.85], np.float32) * np.sin(np.pi * p) ** 0.5
-    # the craft shots carry supers at the top: a soft shade keeps them clean
-    if s['id'] in ('S04-A', 'S04-B'):
-        out = out * TOPSHADE
-    elif s['id'] == 'S04-C':
-        out = out * LENSSHADE
-    # 21.6–22.0: the craft falls to black
+    # 20.6–21.0: the experience falls to black
     if TO_BLACK[0] <= t < TO_BLACK[1]:
         out = out * (1 - INOUT((t - TO_BLACK[0]) / (TO_BLACK[1] - TO_BLACK[0])))
-    # 25.55–26.0: the CG mark gives way to the flat logo, which resolves over it in the logo layer
+    # 24.55–25.0: the CG mark gives way to the flat logo, which resolves over it in the logo layer
     d0, d1 = L['dissolve']
     if s['src'] == 'cg+logo' and t >= d0:
         out = out * (1 - INOUT((t - d0) / (d1 - d0)))
@@ -205,9 +201,13 @@ def grain(disp, seed):
 def finished(f):
     disp = to_disp(picture(f))
     disp = over(disp, 'logo', f)
-    clean = grain(disp, 200000 + f)
-    full = grain(over(disp, 'supers', f), 200000 + f)
-    return clean, full
+    full = over(disp, 'supers', f)
+    # 28.85–29.85: everything, logo and line included, fades smoothly to black
+    t = f / FPS
+    if t >= END_FADE[0]:
+        k = 1 - INOUT((t - END_FADE[0]) / (END_FADE[1] - END_FADE[0]))
+        disp, full = disp * k, full * k
+    return grain(disp, 200000 + f), grain(full, 200000 + f)
 
 
 # ---------------------------------------------------------------- encoding
@@ -216,13 +216,15 @@ def enc(path, codec):
               '-f', 'rawvideo', '-pix_fmt', 'rgb48le', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
               '-i', AUDIO, '-map', '0:v', '-map', '1:a', '-frames:v', str(N),
               '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']
-    if codec == 'x265':
-        v = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p10le',
-             '-c:v', 'libx265', '-preset', 'slow', '-profile:v', 'main10',
-             '-x265-params', 'crf=17:aq-mode=3:keyint=48:colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited:log-level=error',
-             '-tag:v', 'hvc1', '-c:a', 'aac', '-b:a', '320k']
+    if codec == 'preview':
+        # a light preview for sharing and review: 720x1280, H.264 High, AAC 160 kb/s
+        v = ['-vf', 'scale=720:1280:flags=lanczos+accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p',
+             '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-level:v', '4.0',
+             '-crf', '21', '-maxrate', '4M', '-bufsize', '8M', '-g', '48',
+             '-x264-params', 'aq-mode=3:colorprim=bt709:transfer=bt709:colormatrix=bt709',
+             '-c:a', 'aac', '-b:a', '160k']
     else:
-        # Instagram Reels: 1080x1920, H.264 High 4.2, 8-bit 4:2:0, 24 fps, AAC 48 kHz, fast-start
+        # the final: 1080x1920 (9:16), H.264 High 4.2, 8-bit 4:2:0, 24 fps, AAC 48 kHz, fast-start (Instagram Reels ready)
         v = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p',
              '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-level:v', '4.2',
              '-crf', '15', '-maxrate', '16M', '-bufsize', '32M', '-g', '48',
@@ -238,13 +240,13 @@ def to16(img):
 def encode():
     os.makedirs(EXPORTS, exist_ok=True)
     outs = {k: os.path.join(EXPORTS, v) for k, v in OUTPUTS.items()}
-    procs = {k: enc(p + '.part.mp4', 'x264' if k == 'reels' else 'x265') for k, p in outs.items()}
+    procs = {k: enc(p + '.part.mp4', 'preview' if k == 'preview' else 'x264') for k, p in outs.items()}
     t0 = time.time()
     for f in range(N):
         clean, full = finished(f)
         b = to16(full)
-        procs['reels'].stdin.write(b)
-        procs['master'].stdin.write(b)
+        procs['final'].stdin.write(b)
+        procs['preview'].stdin.write(b)
         procs['textless'].stdin.write(to16(clean))
         if f % 48 == 0:
             print(f'frame {f}/{N}  {time.time() - t0:.0f}s', flush=True)
@@ -266,14 +268,14 @@ def preview(frames):
     print('preview ->', od)
 
 
-STILLS = {'S01_the_crowd': 60, 'S02A_the_difference': 140, 'S02B_the_steel_face': 170, 'S03A_wild_swann': 215,
-          'S03B_8020': 252, 'S03C_grind': 282, 'S03D_garage': 318, 'S03E_aurevia_process': 372,
-          'S04A_molly_pour': 410, 'S04B_seviche_lime': 428, 'S04C_excellence': 500, 'S05_steel_mark': 600,
-          'S05_lockup': 715}
+STILLS = {'S01_the_crowd': 60, 'S02A_the_difference': 140, 'S02B_the_steel_face': 170, 'S03A_wild_swann': 222,
+          'S03B_garage_on_market': 264, 'S03C_seviche': 306, 'S03D_varanese': 348, 'S04A_aurevia_lens': 378,
+          'S04A_aurevia_surface': 408, 'S04P_ordinary_is_easy': 436, 'S04C_excellence': 486, 'S05_steel_mark': 560,
+          'S05_lockup': 680}
 
 
 def stills():
-    od = os.path.join(ROOT, '03_SCENE_ASSETS', 'stills')
+    od = os.path.join(ROOT, '03_SCENE_ASSETS', 'stills_v2')
     os.makedirs(od, exist_ok=True)
     for name, f in STILLS.items():
         _, full = finished(f)

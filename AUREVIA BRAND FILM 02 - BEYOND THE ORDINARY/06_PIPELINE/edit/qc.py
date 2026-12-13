@@ -1,12 +1,12 @@
 """qc.py — automated QC of the BEYOND THE ORDINARY deliverables.
 
-usage: python3 edit/qc.py      → prints the results, writes work/qc.json and contact sheets to ../05_PRODUCTION_DOCS/qc/
+usage: python3 edit/qc.py      → prints the results, writes work/qc_v2.json and contact sheets to ../05_PRODUCTION_DOCS/qc_v2/
 
-Per export in 01_FINAL_EXPORTS:
+Per export in 01_FINAL_EXPORTS/V2_FINAL_REVISION (version 2; version 1's checks are in commit c1260c6):
   * container, codec, profile, pixel format, size, frame rate, frame count, duration, colour tags, audio format;
   * the delivered (AAC) sound: integrated loudness and true peak (ffmpeg ebur128), and the pause
-    (18.25–19.0 s) measured for silence;
-  * picture: the pause and the fade before the reveal are black; no other frame is black (nothing lit);
+    (17.55–18.45 s, ORDINARY IS EASY. on black) measured for silence;
+  * picture: only the intended blacks are black (the opening, the pause before its line, the fall to the mark, the end);
   * the textless version differs from the master only while a super is on screen.
 From the timeline: the on-screen copy, character for character, against the brief.
 """
@@ -22,20 +22,21 @@ PIPE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(PIPE)
 WORK = os.path.join(PIPE, 'work')
 TL = json.load(open(os.path.join(PIPE, 'timeline.json')))
-EXPORTS = os.path.join(ROOT, '01_FINAL_EXPORTS')
-DOCS_QC = os.path.join(ROOT, '05_PRODUCTION_DOCS', 'qc')
+EXPORTS = os.path.join(ROOT, '01_FINAL_EXPORTS', 'V2_FINAL_REVISION')
+DOCS_QC = os.path.join(ROOT, '05_PRODUCTION_DOCS', 'qc_v2')
 FPS, N, W, H = TL['fps'], int(round(TL['duration'] * TL['fps'])), TL['width'], TL['height']
-NAME = 'AUREVIA_BEYOND_THE_ORDINARY_30s'
-FILES = {'reels': f'{NAME}_REELS_1080x1920_H264.mp4',
-         'master': f'{NAME}_MASTER_1080x1920_H265_10bit.mp4',
-         'textless': f'{NAME}_TEXTLESS_1080x1920_H265_10bit.mp4'}
-SPEC = {'reels': dict(vcodec='h264', pix_fmt='yuv420p', acodec='aac'),
-        'master': dict(vcodec='hevc', pix_fmt='yuv420p10le', acodec='aac'),
-        'textless': dict(vcodec='hevc', pix_fmt='yuv420p10le', acodec='aac')}
+NAME = 'AUREVIA_BEYOND_THE_ORDINARY_V2_30s'
+FILES = {'final': f'{NAME}_FINAL_1080x1920_H264.mp4',
+         'textless': f'{NAME}_TEXTLESS_1080x1920_H264.mp4',
+         'preview': f'{NAME}_PREVIEW_720x1280_H264.mp4'}
+SPEC = {'final': dict(vcodec='h264', pix_fmt='yuv420p', acodec='aac'),
+        'textless': dict(vcodec='h264', pix_fmt='yuv420p', acodec='aac'),
+        'preview': dict(vcodec='h264', pix_fmt='yuv420p', acodec='aac')}
+SIZE = {'final': (W, H), 'textless': (W, H), 'preview': (720, 1280)}
 BRIEF_COPY = {'T1': 'THE DIGITAL WORLD IS CROWDED.', 'T2': 'ATTENTION IS EARNED.', 'T3': 'ORDINARY IS EASY.',
-              'T4': 'EXCELLENCE IS NOT.', 'T5': 'DIGITAL, REDEFINED.'}
+              'T4': 'EXCELLENCE IS NEVER ORDINARY.', 'T5': 'DIGITAL. REDEFINED.'}
 LIT = 40                      # a frame whose 20th-brightest pixel (8-bit) is under this has nothing lit
-INTENDED_BLACK = [(0.0, 0.5), (18.25, 19.0), (21.75, 23.2)]   # the opening darkness; the pause; the fall to black before the mark   # the pause; the fall to black before the mark
+INTENDED_BLACK = [(0.0, 0.5), (17.45, 17.75), (20.6, 22.3), (29.5, 30.0)]   # the opening; the pause before its line; the fall to the mark; the end
 
 
 def sh(cmd):
@@ -90,13 +91,13 @@ def frames(path, w=135, h=240):
         yield np.frombuffer(b, np.uint8).reshape(h, w, 3)
 
 
-def black_check(path):
+def black_check(path, extra=()):
     unlit = []
     for i, fr in enumerate(frames(path)):
         if np.sort(fr.max(2).ravel())[-20] < LIT:
             unlit.append(i)
     t = lambda i: (i + 0.5) / FPS
-    unexpected = [i for i in unlit if not any(a <= t(i) <= b + 0.5 / FPS for a, b in INTENDED_BLACK)]
+    unexpected = [i for i in unlit if not any(a <= t(i) <= b + 0.5 / FPS for a, b in INTENDED_BLACK + list(extra))]
     runs, s = [], None
     for k, i in enumerate(unlit):
         if s is None:
@@ -147,11 +148,11 @@ def main():
         r = probe(p)
         r['faststart'] = faststart(p)
         r['integrated_lufs'], r['true_peak_dbtp'] = loudness(p)
-        r['pause_peak_dbfs'] = window_peak_dbfs(p, 18.30, 18.95)
-        r.update(black_check(p))
+        r['pause_peak_dbfs'] = window_peak_dbfs(p, 17.55, 18.45)
+        r.update(black_check(p, [(17.45, 18.5)] if k == 'textless' else ()))   # textless: the pause has no line, so it is all black
         sp = SPEC[k]
         r['pass'] = dict(
-            format=all(r[x] == sp[x] for x in sp) and r['width'] == W and r['height'] == H and r['fps'] == f'{FPS}/1'
+            format=all(r[x] == sp[x] for x in sp) and (r['width'], r['height']) == SIZE[k] and r['fps'] == f'{FPS}/1'
             and r['frames'] == N and abs(r['duration'] - TL['duration']) < 0.05 and r['sample_rate'] == 48000 and r['channels'] == 2,
             loudness=r['integrated_lufs'] is not None and -14.5 <= r['integrated_lufs'] <= -13.5,
             true_peak=r['true_peak_dbtp'] is not None and r['true_peak_dbtp'] <= -1.0,
@@ -159,14 +160,14 @@ def main():
             no_unexpected_black=not r['unexpected_unlit_frames'])
         R[k] = r
         print(k, json.dumps(r, indent=1))
-    m, t = (os.path.join(EXPORTS, FILES[x]) for x in ('master', 'textless'))
+    m, t = (os.path.join(EXPORTS, FILES[x]) for x in ('final', 'textless'))
     if os.path.exists(m) and os.path.exists(t):
         R['textless_vs_master'] = textless_check(m, t)
         print('textless', R['textless_vs_master'])
-        contact_sheet(m, os.path.join(DOCS_QC, 'contact_sheet_master_every_0.5s.jpg'))
+        contact_sheet(m, os.path.join(DOCS_QC, 'contact_sheet_final_every_0.5s.jpg'))
         contact_sheet(t, os.path.join(DOCS_QC, 'contact_sheet_textless_every_0.5s.jpg'))
     print('copy', json.dumps(R['copy'], indent=1))
-    json.dump(R, open(os.path.join(WORK, 'qc.json'), 'w'), indent=1)
+    json.dump(R, open(os.path.join(WORK, 'qc_v2.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

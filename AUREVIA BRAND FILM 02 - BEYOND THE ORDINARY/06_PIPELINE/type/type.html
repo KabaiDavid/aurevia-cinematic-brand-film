@@ -23,12 +23,12 @@
   .statement .ln > span { font-family: var(--font-sans); font-weight: 600; font-stretch: 116%; font-size: 58px; line-height: 1.04;
            letter-spacing: 0.05em; margin-right: -0.05em;
            background: linear-gradient(180deg, #ffffff 0%, #eef0f3 55%, #c3c8cf 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .plain .ln > span { font-family: var(--font-sans); font-weight: 450; font-stretch: 108%; font-size: 46px; line-height: 1.0;
+  .plain .ln > span { font-family: var(--font-sans); font-weight: 450; font-stretch: 108%; font-size: 50px; line-height: 1.0;
            letter-spacing: 0.03em; margin-right: -0.03em; color: #c2c6cc; }
-  .hero .ln > span { font-family: var(--font-sans); font-weight: 780; font-stretch: 125%; font-size: 112px; line-height: 0.98;
+  .hero .ln > span { font-family: var(--font-sans); font-weight: 780; font-stretch: 125%; font-size: 104px; line-height: 0.96;
            letter-spacing: 0.01em; margin-right: -0.01em;
            background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .endline .ln > span { font-family: var(--font-sans); font-weight: 520; font-stretch: 125%; font-size: 34px; line-height: 1.0;
+  .endline .ln > span { font-family: var(--font-sans); font-weight: 520; font-stretch: 125%; font-size: 36px; line-height: 1.0;
            letter-spacing: 0.26em; margin-right: -0.26em; color: var(--platinum); }
   .shade { filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.6)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4)); }
   /* the line of light that writes each super: a narrow bright edge riding the reveal */
@@ -107,7 +107,7 @@
       sup.appendChild(g);
       BLOCKS[c.id] = { el: b, glint: g, spans: [...b.querySelectorAll('.ln > span')], gspans: [...g.querySelectorAll('.ln > span')], cue: c };
     }
-    // the lockup: same size and place as film 01's end card, so the brand signs off identically
+    // the lockup: the official logo, scaled as one unit (its proportions untouched), centred on the frame
     const wrap = document.getElementById('lockupWrap');
     wrap.style.visibility = 'visible';
     const lk = document.getElementById('lockup');
