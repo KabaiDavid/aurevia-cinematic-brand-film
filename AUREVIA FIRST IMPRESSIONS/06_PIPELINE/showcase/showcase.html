@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  S03 · THE DIGITAL EXPERIENCE (9.0–17.0 s). The real sites, captured frame by
+  frame (capture/capture.js → blend24.py), floated as panes of glass in a dark,
+  warm room. Behind each pane, the same page, enormously blurred and dimmed,
+  spills its own colour into the frame (an "ambient" glow: the background is
+  made of the work itself, never of invented graphics). Every value here is a
+  function of time; render_showcase.js steps it frame by frame.
+-->
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0a09; }
+  #stage { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 50%; overflow: hidden; }
+  .glow { position: absolute; left: -15%; top: -10%; width: 130%; height: 120%; object-fit: cover;
+          filter: blur(80px) saturate(1.35) brightness(1.1); opacity: 0.55; }
+  .vign { position: absolute; inset: 0;
+          background: radial-gradient(ellipse 80% 62% at 50% 52%, rgba(11,10,9,0.15) 0%, rgba(11,10,9,0.62) 60%, rgba(8,7,6,0.97) 100%); }
+  .pane { position: absolute; will-change: transform; -webkit-box-reflect: below 26px linear-gradient(to bottom, rgba(0,0,0,0) 72%, rgba(0,0,0,0.20) 100%); }
+  .pane img.dof { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: blur(9px); }
+  .pane img.page { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .pane .frame { position: absolute; inset: 0; pointer-events: none;
+          box-shadow: inset 0 0 0 1px rgba(226, 204, 166, 0.30), inset 0 1px 0 0 rgba(255, 240, 214, 0.35); }
+  .pane .sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+          background: linear-gradient(105deg, rgba(255,236,206,0) 0%, rgba(255,236,206,0) 40%, rgba(255,236,206,0.16) 49%, rgba(255,240,220,0.22) 50%, rgba(255,236,206,0.14) 51%, rgba(255,236,206,0) 60%, rgba(255,236,206,0) 100%);
+          background-size: 300% 100%; }
+  .pane .glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+          background: linear-gradient(180deg, rgba(255,250,240,0.07) 0%, rgba(255,250,240,0) 38%); }
+  .shadow { position: absolute; border-radius: 40px; background: rgba(0,0,0,0.85); filter: blur(60px); }
+  .mob { border-radius: 46px; overflow: hidden; }
+  .desk { border-radius: 14px; overflow: hidden; }
+  #flash { position: absolute; inset: 0; background: #fff3e0; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+'use strict';
+const FPS = 30;
+const T0 = 9.0;           // S03 starts at 9.0 s in the film
+const W = 1080, H = 1920;
+// Capture sizes (CSS px of the page viewport) → aspect of each pane
+const DESK = 1440 / 900, MOB = 390 / 844;
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const easeIO = (t) => -(Math.cos(Math.PI * clamp(t)) - 1) / 2;
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+// a camera drift that is already moving at the cut and keeps moving through it
+const drift = (t) => 0.35 * clamp(t) + 0.65 * easeIO(t);
+
+// Each shot: [start, end] in film seconds, panes with their keyframes (0 → 1 over the shot).
+// x, y: pane centre (CSS px); w: pane width; ry/rx/rz: rotation (deg); z: translateZ.
+const SHOTS = [
+  { id: 'S03-A', a: 9.0, b: 11.0, glow: 'varanese_desktop',
+    panes: [{ cap: 'varanese_desktop', kind: 'desk', from: 0,
+      k0: { x: 830, y: 1080, w: 1360, ry: 30, rx: 4, rz: 0, z: -40 },
+      k1: { x: 760, y: 1060, w: 1360, ry: 19, rx: 3, rz: 0, z: 90 } }] },
+  { id: 'S03-B', a: 11.0, b: 12.5, glow: 'havana_mobile',
+    panes: [{ cap: 'havana_mobile', kind: 'mob', from: 0,
+      k0: { x: 570, y: 1170, w: 580, ry: 20, rx: 4, rz: 0, z: -20 },
+      k1: { x: 525, y: 1150, w: 580, ry: 9, rx: 2, rz: 0, z: 90 } }] },
+  { id: 'S03-C', a: 12.5, b: 14.0, glow: 'seviche_desktop',
+    panes: [
+      { cap: 'seviche_desktop', kind: 'desk', from: 0,
+        k0: { x: 650, y: 880, w: 1180, ry: 20, rx: 4, rz: 0, z: -160 },
+        k1: { x: 600, y: 860, w: 1180, ry: 12, rx: 3, rz: 0, z: -60 } },
+      { cap: 'seviche_mobile', kind: 'mob', from: 0,
+        k0: { x: 800, y: 1270, w: 380, ry: -12, rx: 3, rz: 0, z: 140 },
+        k1: { x: 750, y: 1250, w: 380, ry: -5, rx: 2, rz: 0, z: 230 } }] },
+  { id: 'S03-D', a: 14.0, b: 15.5, glow: 'bucks_mobile',
+    panes: [{ cap: 'bucks_mobile', kind: 'mob', from: 0,
+      k0: { x: 500, y: 1010, w: 740, ry: -18, rx: 3, rz: 0, z: -20 },
+      k1: { x: 540, y: 990, w: 740, ry: -7, rx: 2, rz: 0, z: 100 } }] },
+  { id: 'S03-E', a: 15.5, b: 17.0, glow: 'wildswann_desktop',
+    panes: [{ cap: 'wildswann_desktop', kind: 'desk', from: 0,
+      k0: { x: 880, y: 1000, w: 1400, ry: 34, rx: 4, rz: 0, z: -80 },
+      k1: { x: 800, y: 980, w: 1400, ry: 22, rx: 3, rz: 0, z: 90 } }] },
+];
+
+const stage = document.getElementById('stage');
+let current = null;
+const els = {};
+
+function build(shot) {
+  stage.innerHTML = '';
+  const glow = document.createElement('img');
+  glow.className = 'glow';
+  stage.appendChild(glow);
+  els.glow = glow;
+  const v = document.createElement('div');
+  v.className = 'vign';
+  stage.appendChild(v);
+  els.panes = shot.panes.map((p) => {
+    const sh = document.createElement('div');
+    sh.className = 'shadow';
+    stage.appendChild(sh);
+    const d = document.createElement('div');
+    d.className = 'pane ' + p.kind;
+    d.innerHTML = '<img class="page"><img class="dof"><div class="glare"></div><div class="sheen"></div><div class="frame"></div>';
+    if (p.kind === 'mob') d.querySelector('.frame').style.borderRadius = '46px';
+    stage.appendChild(d);
+    return { p, d, sh, img: d.querySelector('img.page'), dof: d.querySelector('img.dof'), sheen: d.querySelector('.sheen') };
+  });
+  current = shot;
+}
+
+function src(cap, idx) {
+  return `../work/web/${cap}_30/f${String(idx).padStart(4, '0')}.jpg`;
+}
+
+// Set the stage for film time t (seconds). Resolves when every image is decoded.
+window.setTime = async function (t) {
+  const shot = SHOTS.find((s) => t >= s.a - 1e-6 && t < s.b - 1e-6) || SHOTS[SHOTS.length - 1];
+  if (shot !== current) build(shot);
+  const u = (t - shot.a) / (shot.b - shot.a);
+  const m = drift(u);
+  const local = Math.round((t - shot.a) * FPS);
+  const loads = [];
+  for (const e of els.panes) {
+    const { p, d, sh, img, dof, sheen } = e;
+    const k0 = p.k0, k1 = p.k1;
+    const x = lerp(k0.x, k1.x, m), y = lerp(k0.y, k1.y, m), w = lerp(k0.w, k1.w, m);
+    const h = w / (p.kind === 'desk' ? DESK : MOB);
+    const ry = lerp(k0.ry, k1.ry, m), rx = lerp(k0.rx, k1.rx, m), rz = lerp(k0.rz, k1.rz, m), z = lerp(k0.z, k1.z, m);
+    d.style.width = w + 'px';
+    d.style.height = h + 'px';
+    d.style.left = (x - w / 2) + 'px';
+    d.style.top = (y - h / 2) + 'px';
+    d.style.transform = `translateZ(${z}px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg)`;
+    sh.style.width = (w * 0.86) + 'px';
+    sh.style.height = (h * 0.9) + 'px';
+    sh.style.left = (x - w * 0.43 + 20) + 'px';
+    sh.style.top = (y - h * 0.45 + 70) + 'px';
+    sh.style.transform = `translateZ(${z - 120}px) rotateY(${ry}deg)`;
+    // one slow sheen of light across the glass per shot
+    sheen.style.backgroundPosition = `${lerp(115, -15, easeIO(u * 1.15 - 0.05))}% 0`;
+    const s = src(p.cap, p.from + local);
+    if (!img.src.endsWith(s.slice(2))) {
+      img.src = s; dof.src = s;
+      loads.push(img.decode().catch(() => {}), dof.decode().catch(() => {}));
+    }
+    // depth of field: the side turned away from the lens goes soft (focus on the near half)
+    const far = ry < 0 ? 'to right' : 'to left';
+    const amt = Math.min(1, Math.abs(ry) / 22);
+    dof.style.webkitMaskImage = `linear-gradient(${far}, rgba(0,0,0,${amt}) 0%, rgba(0,0,0,0) 48%)`;
+  }
+  const g = src(shot.glow, Math.min(local, 40));
+  if (!els.glow.src.endsWith(g.slice(2))) { els.glow.src = g; loads.push(els.glow.decode().catch(() => {})); }
+  await Promise.all(loads);
+  return shot.id;
+};
+window.SHOTS = SHOTS;
+</script>
+</body>
+</html>

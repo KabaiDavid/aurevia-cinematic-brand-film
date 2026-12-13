@@ -1,0 +1,20 @@
+{
+  "_source": "aurevia-website (branch claude/nice-ptolemy-urpcj6) src/styles/global.css and src/components/Logo.*",
+  "color": {
+    "obsidian": "#050608", "obsidian-2": "#08090c",
+    "graphite-1": "#0c0e11", "graphite-2": "#121418", "graphite-3": "#191c21", "graphite-4": "#23272d",
+    "steel": "#3a4048", "titanium": "#8a919b", "silver": "#b6bcc4", "platinum": "#e7e9ec", "white": "#f6f7f8",
+    "blue": "#3b7bff", "blue-hi": "#8fb3ff", "blue-deep": "#1a46c4"
+  },
+  "chrome_gradient": "linear-gradient(180deg, #fdfdfe 0%, #d9dde2 30%, #8d949e 49%, #5d646e 52%, #b9bfc7 72%, #eef0f3 100%)",
+  "font": { "sans": "Mona Sans Variable (wght 200-900, wdth 75-125%)", "mono": "Martian Mono Variable" },
+  "logo_lockup": {
+    "mark": "28px square, viewBox 0 0 32 32, blades in --platinum, line of light #3b7bff",
+    "gap_mark_to_words": "12px",
+    "word": { "text": "AUREVIA", "font": "Mona Sans", "font-stretch": "125%", "font-weight": 720, "font-size": "15px", "letter-spacing": "0.2em", "margin-right": "-0.2em", "color": "#e7e9ec" },
+    "gap_word_to_sub": "3px",
+    "sub": { "text": "Development Technologies", "transform": "uppercase", "font": "Martian Mono", "font-size": "7.5px", "letter-spacing": "0.22em", "color": "#8a919b" },
+    "line-height": 1
+  },
+  "easing": { "out": "cubic-bezier(0.16, 1, 0.3, 1)", "in-out": "cubic-bezier(0.76, 0, 0.24, 1)", "cine": "cubic-bezier(0.65, 0, 0.15, 1)" }
+}

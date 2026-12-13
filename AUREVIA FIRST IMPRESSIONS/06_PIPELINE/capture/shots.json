@@ -1,0 +1,13 @@
+[
+ {"name": "varanese_desktop", "shot": "S03-A", "url": "https://varanese-premium-website.pages.dev/", "device": "desktop", "preroll_ms": 2600, "duration_ms": 2300, "scroll": [[0, 0], [400, 0], [2300, 170]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "havana_mobile", "shot": "S03-B", "url": "https://havana-rumba.pages.dev/", "device": "mobile", "preroll_ms": 2400, "duration_ms": 1800, "scroll": [[0, 0], [300, 0], [1800, 380]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "seviche_desktop", "shot": "S03-C", "url": "https://seviche-premium-website.pages.dev/", "device": "desktop", "preroll_ms": 2400, "duration_ms": 1800, "scroll": [[0, 0], [1800, 120]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "seviche_mobile", "shot": "S03-C", "url": "https://seviche-premium-website.pages.dev/", "device": "mobile", "preroll_ms": 2400, "duration_ms": 1800, "scroll": [[0, 0], [1800, 420]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "bucks_mobile", "shot": "S03-D", "url": "http://localhost:8765/", "device": "mobile", "preroll_ms": 2400, "duration_ms": 1800, "scroll": [[0, 0], [300, 0], [1800, 300]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "wildswann_desktop", "shot": "S03-E", "url": "https://wild-swann-premium.pages.dev/", "device": "desktop", "preroll_ms": 2600, "duration_ms": 1800, "scroll": [[0, 0], [1800, 110]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "bucks_desktop", "shot": "S04-A", "url": "http://localhost:8765/", "device": "desktop", "preroll_ms": 2400, "duration_ms": 2300, "scroll": [[0, 0], [300, 0], [2300, 1300]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "havana_mobile_menu", "shot": "S04-B", "url": "https://havana-rumba.pages.dev/", "device": "mobile", "preroll_ms": 3000, "duration_ms": 1800, "scroll": [[0, 3250], [1800, 3900]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "nm_desktop", "shot": "S04-C", "url": "https://nm-autotech-website.pages.dev/", "device": "desktop", "preroll_ms": 9000, "duration_ms": 1800, "scroll": [[0, 2500], [1800, 4300]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "seviche_mobile_lime", "shot": "S04-D", "url": "https://seviche-premium-website.pages.dev/", "device": "mobile", "preroll_ms": 3000, "duration_ms": 2300, "scroll": [[0, 3600], [2300, 4200]], "out_fps": 30, "subframes": 8, "samples": 4},
+ {"name": "wildswann_desktop_pour", "shot": "S04-D", "url": "https://wild-swann-premium.pages.dev/", "device": "desktop", "preroll_ms": 3000, "duration_ms": 2300, "scroll": [[0, 5250], [2300, 5800]], "out_fps": 30, "subframes": 8, "samples": 4}
+]

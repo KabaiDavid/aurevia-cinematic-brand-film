@@ -1,0 +1,41 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--platinum);
+}
+.mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  transition: transform 0.9s var(--ease-out);
+}
+.logo:hover .mark {
+  transform: rotate(-8deg) scale(1.04);
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+}
+.word {
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 720;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+}
+.sub {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--titanium);
+}
+@media (max-width: 520px) {
+  .sub {
+    display: none;
+  }
+}

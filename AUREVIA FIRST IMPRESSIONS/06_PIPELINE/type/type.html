@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AUREVIA — FIRST IMPRESSIONS ARE EVERYTHING. type and logo layers</title>
+<style>
+  /* Supers and the end logo, rendered as transparent 2160×3840 layers.
+     Fonts: the brand's own (Mona Sans, Martian Mono; SIL OFL). Logo: the exact SVG
+     paths and lockup CSS from aurevia-website (Logo.tsx / Logo.module.css). */
+  @font-face { font-family: 'Mona Sans'; src: url('../../04_BRAND_ASSETS/fonts/MonaSans-Variable-latin.woff2') format('woff2');
+               font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+  @font-face { font-family: 'Martian Mono'; src: url('../../04_BRAND_ASSETS/fonts/MartianMono-Variable-latin.woff2') format('woff2');
+               font-weight: 100 800; font-stretch: 75% 112.5%; font-display: block; }
+  :root { --platinum: #e7e9ec; --titanium: #8a919b; --ivory: #f5efe4; --champagne: #d9c29a; --champagne-hi: #f1e2c2;
+          --font-sans: 'Mona Sans', sans-serif; --font-mono: 'Martian Mono', monospace; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body.bg { background: #0b0a09; }
+  .layer { position: absolute; inset: 0; }
+  .block { position: absolute; left: 0; right: 0; text-align: center; visibility: hidden;
+           filter: drop-shadow(0 0 30px rgba(10, 6, 2, 0.62)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.40)); }
+  .rule { display: block; margin: 0 auto 30px; height: 2px; width: 120px;
+          background: linear-gradient(90deg, rgba(217,194,154,0) 0%, var(--champagne) 30%, var(--champagne-hi) 50%, var(--champagne) 70%, rgba(217,194,154,0) 100%); }
+  .ln { display: block; padding: 0.06em 0 0.10em; white-space: nowrap; }
+  .ln > span { display: inline-block; will-change: transform, opacity, filter, letter-spacing; }
+  .statement .ln > span { font-family: var(--font-sans); font-weight: 430; font-stretch: 125%; font-size: var(--fs, 56px);
+           line-height: 1.08; letter-spacing: var(--ls, 0.16em); margin-right: calc(-1 * var(--ls, 0.16em));
+           background: linear-gradient(180deg, #fffaf1 0%, var(--ivory) 45%, #e3d2b2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .statement .ln.l2 > span { font-weight: 640; }
+  .hero .ln > span { font-family: var(--font-sans); font-weight: 420; font-stretch: 125%; font-size: 50px; line-height: 1.1;
+           letter-spacing: var(--ls, 0.2em); margin-right: calc(-1 * var(--ls, 0.2em)); color: var(--ivory); }
+  .hero .ln.l2 > span { font-weight: 700; font-size: 70px; letter-spacing: var(--ls2, 0.06em); margin-right: calc(-1 * var(--ls2, 0.06em));
+           background: linear-gradient(180deg, #fff6e6 0%, var(--champagne-hi) 38%, var(--champagne) 62%, #b59a6c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag .ln > span { font-family: var(--font-sans); font-weight: 520; font-stretch: 125%; font-size: 27px; line-height: 1.0;
+           letter-spacing: var(--ls, 0.34em); margin-right: calc(-1 * var(--ls, 0.34em)); color: var(--champagne); }
+  .sweep { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: plus-lighter; visibility: hidden; }
+
+  /* ── the logo, exactly as Logo.module.css, zoomed as one unit ── */
+  #lockupWrap { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; visibility: hidden; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--platinum); }
+  .mark { width: 28px; height: 28px; flex: none; position: relative; }
+  .mark svg { position: absolute; inset: 0; width: 28px; height: 28px; overflow: visible; }
+  .words { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+  .word { font-family: var(--font-sans); font-stretch: 125%; font-weight: 720; font-size: 15px; letter-spacing: 0.2em; margin-right: -0.2em; }
+  .sub { font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--titanium); }
+  .clip { display: block; overflow: hidden; }
+  .clip > span { display: inline-block; }
+  /* the warm line of light that becomes the mark's own line */
+  #beam { position: absolute; height: 4px; left: 0; top: 0; visibility: hidden; border-radius: 2px; }
+  #beamGlow { position: absolute; left: 0; top: 0; visibility: hidden; border-radius: 50%; filter: blur(18px); mix-blend-mode: plus-lighter; }
+  .sheenMask { position: absolute; inset: 0; -webkit-mask-size: 1080px 1920px; -webkit-mask-repeat: no-repeat; }
+  #sheen { visibility: hidden; mix-blend-mode: plus-lighter; }
+  .band { position: absolute; top: 0; left: 0; width: 140px; height: 1920px;
+          background: linear-gradient(90deg, rgba(255,240,214,0) 0%, rgba(255,240,214,0.14) 28%, rgba(255,246,230,0.85) 47%,
+                      #ffffff 50%, rgba(255,246,230,0.85) 53%, rgba(255,240,214,0.14) 72%, rgba(255,240,214,0) 100%); }
+</style>
+</head>
+<body>
+<div class="layer" id="supers"></div>
+<div class="layer" id="logoLayer">
+  <div id="beamGlow"></div>
+  <div id="lockupWrap">
+    <span class="logo" id="lockup">
+      <span class="mark" aria-hidden="true">
+        <svg id="mB1" viewBox="0 0 32 32"><path d="M2.5 30 L13.2 2 H18 L7.3 30 Z" fill="currentColor"/></svg>
+        <svg id="mB2" viewBox="0 0 32 32"><path d="M19.4 9.2 L27.6 30 H22.8 L17 15.3 Z" fill="currentColor" opacity="0.62"/></svg>
+        <svg id="mLine" viewBox="0 0 32 32"><rect id="lineRect" x="8.2" y="20.6" width="16.8" height="1.6" fill="var(--logo-light, #3b7bff)"/></svg>
+      </span>
+      <span class="words">
+        <span class="word clip"><span id="wWord">AUREVIA</span></span>
+        <span class="sub" id="wSub">Development Technologies</span>
+      </span>
+    </span>
+  </div>
+  <div id="beam"></div>
+  <div id="sheen" class="sheenMask"><div class="band"></div></div>
+</div>
+<script>
+  // ── easing: the website's own curves ──
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = (t) => ((ax * t + bx) * t + cx) * t, sy = (t) => ((ay * t + by) * t + cy) * t;
+    const dx = (t) => (3 * ax * t + 2 * bx) * t + cx;
+    return (x) => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) { const e = sx(t) - x; const d = dx(t); if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break; t -= e / d; }
+      t = Math.min(1, Math.max(0, t));
+      return sy(t);
+    };
+  }
+  const OUT = bezier(0.16, 1, 0.3, 1), INOUT = bezier(0.76, 0, 0.24, 1), CINE = bezier(0.65, 0, 0.15, 1), GLIDE = bezier(0.42, 0, 0.58, 1);
+  const cl = (x) => Math.min(1, Math.max(0, x));
+  const prog = (t, a, d) => cl((t - a) / d);
+  const mixc = (a, b, u) => a.map((v, i) => Math.round(v + (b[i] - v) * u));
+
+  let BLOCKS = {}, LOGO = {}, BEAM = {};
+
+  window.setup = (cfg) => {
+    LOGO = cfg.logo;
+    const sup = document.getElementById('supers');
+    for (const c of cfg.cues) {
+      const b = document.createElement('div');
+      b.className = `block ${c.style}`;
+      b.style.top = c.top + 'px';
+      b.innerHTML = (c.rule ? '<span class="rule"></span>' : '') +
+        c.lines.map((l, i) => `<span class="ln l${i + 1}"><span>${l}</span></span>`).join('');
+      sup.appendChild(b);
+      // a champagne glint crosses each statement once, masked by the letters themselves
+      const sw = b.cloneNode(true);
+      sw.classList.add('sweep');
+      sw.querySelectorAll('.ln > span').forEach((s) => {
+        s.style.background = 'linear-gradient(100deg, rgba(255,244,222,0) 0%, rgba(255,244,222,0) 42%, rgba(255,248,236,0.95) 50%, rgba(255,244,222,0) 58%, rgba(255,244,222,0) 100%)';
+        s.style.backgroundSize = '320% 100%';
+        s.style.webkitBackgroundClip = 'text'; s.style.backgroundClip = 'text'; s.style.color = 'transparent';
+      });
+      const r = sw.querySelector('.rule'); if (r) r.style.visibility = 'hidden';
+      sup.appendChild(sw);
+      BLOCKS[c.id] = { el: b, sw, spans: [...b.querySelectorAll('.ln > span')], swSpans: [...sw.querySelectorAll('.ln > span')],
+                       rule: b.querySelector('.rule'), cue: c };
+    }
+    // fit: one size for all statements, so the film reads as one voice
+    const st = Object.values(BLOCKS).filter((x) => x.cue.style === 'statement');
+    st.forEach((x) => x.el.style.visibility = 'visible');
+    let fs = 56;
+    const maxW = Math.max(...st.flatMap((x) => x.spans.map((s) => s.getBoundingClientRect().width)));
+    if (maxW > cfg.maxWidth) fs = Math.floor(56 * cfg.maxWidth / maxW);
+    document.documentElement.style.setProperty('--fs', fs + 'px');
+    st.forEach((x) => x.el.style.visibility = 'hidden');
+    const hero = Object.values(BLOCKS).filter((x) => x.cue.style === 'hero');
+    hero.forEach((x) => x.el.style.visibility = 'visible');
+    const heroW = Math.max(...hero.flatMap((x) => x.spans.map((s) => s.getBoundingClientRect().width)));
+    hero.forEach((x) => x.el.style.visibility = 'hidden');
+    // lockup zoom
+    const wrap = document.getElementById('lockupWrap');
+    wrap.style.visibility = 'visible';
+    const lk = document.getElementById('lockup');
+    const w0 = lk.getBoundingClientRect().width;
+    const z = cfg.logoWidth / w0;
+    lk.style.zoom = z;
+    const h = lk.getBoundingClientRect().height;
+    wrap.style.top = (cfg.logoCenterY - h / 2) + 'px';
+    const lr = document.getElementById('lineRect').getBoundingClientRect();
+    BEAM = { x: lr.left, y: lr.top, w: lr.width, h: lr.height, cy: lr.top + lr.height / 2, lk: lk.getBoundingClientRect() };
+    wrap.style.visibility = 'hidden';
+    return { statementFont: fs, maxStatementWidth: maxW, heroWidth: heroW, lockupZoom: z, lockup: BEAM.lk, line: { x: BEAM.x, y: BEAM.y, w: BEAM.w, h: BEAM.h } };
+  };
+
+  window.setMask = (url) => { LOGO.mask = url; };
+
+  window.render = (t, mode) => {
+    // ── supers ──
+    for (const { el, sw, spans, swSpans, rule, cue: c } of Object.values(BLOCKS)) {
+      const on = mode === 'supers' && t >= c.in - 0.001 && t < c.out + (c.hold ? 1 : 0.5);
+      el.style.visibility = on ? 'visible' : 'hidden';
+      sw.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) continue;
+      const out = c.hold ? 0 : INOUT(prog(t, c.out, 0.48));
+      for (const e of [el, sw]) {
+        e.style.opacity = String(1 - out);
+        e.style.transform = `translate3d(0, ${(-12 * out).toFixed(2)}px, 0)`;
+      }
+      el.style.filter = out > 0 ? `blur(${(out * 6).toFixed(2)}px) drop-shadow(0 0 30px rgba(10,6,2,0.62))` : '';
+      // the hairline draws from the centre outward, ahead of the words
+      if (rule) {
+        const pr = OUT(prog(t, c.in - 0.05, 0.9));
+        rule.style.transform = `scaleX(${pr.toFixed(4)})`;
+        rule.style.opacity = String(cl(pr * 2));
+      }
+      // each line resolves out of soft focus while its tracking settles (a lens finding focus)
+      spans.forEach((s, k) => {
+        const p = OUT(prog(t, c.in + 0.14 + 0.16 * k, 1.15));
+        const base = c.style === 'hero' && k === 1 ? 0.06 : (c.style === 'hero' ? 0.2 : (c.style === 'tag' ? 0.34 : 0.16));
+        const ls = base + (1 - p) * 0.12;
+        s.style.letterSpacing = ls.toFixed(4) + 'em';
+        s.style.marginRight = (-ls).toFixed(4) + 'em';
+        s.style.opacity = String(cl(p * 1.25));
+        s.style.filter = p < 1 ? `blur(${((1 - p) * 9).toFixed(2)}px)` : 'none';
+        const ss = swSpans[k];
+        ss.style.letterSpacing = s.style.letterSpacing; ss.style.marginRight = s.style.marginRight;
+        ss.style.filter = s.style.filter;
+        // glint: once, after the line has settled
+        const g = prog(t, c.in + 0.95 + 0.1 * k, 1.1);
+        ss.style.backgroundPosition = `${(100 - 100 * GLIDE(g)).toFixed(2)}% 0`;
+        ss.style.opacity = String(Math.sin(Math.PI * g) * 0.85 * cl(p));
+      });
+    }
+    // ── logo ──
+    const L = LOGO, wrap = document.getElementById('lockupWrap'), beam = document.getElementById('beam'),
+      bglow = document.getElementById('beamGlow'), sheen = document.getElementById('sheen');
+    const logoOn = mode === 'logo' && t >= L.line_in - 0.001;
+    for (const e of [wrap, beam, bglow, sheen]) e.style.visibility = 'hidden';
+    if (!logoOn) return;
+    wrap.style.visibility = 'visible';
+    // 1 · on the hit, a warm line of light opens across the dark (the film's sunset horizon)…
+    const pOpen = OUT(prog(t, L.line_in, 0.55));
+    // 2 · …then gathers into the mark, turning into AUREVIA's own line of light
+    const pGather = CINE(prog(t, L.line_in + 0.45, L.mark_in + 0.5 - (L.line_in + 0.45)));
+    const wideW = 760, wideCx = 540;
+    const w = (wideW * pOpen) * (1 - pGather) + BEAM.w * pGather;
+    const cx = wideCx * (1 - pGather) + (BEAM.x + BEAM.w / 2) * pGather;
+    const hgt = 3 * (1 - pGather) + BEAM.h * pGather;
+    const col = mixc([238, 204, 150], [59, 123, 255], pGather);
+    const beamAlpha = 1 - prog(t, L.mark_in + 0.5, 0.06);       // hands over to the real rect once in place
+    beam.style.visibility = beamAlpha > 0 ? 'visible' : 'hidden';
+    beam.style.width = w + 'px'; beam.style.height = hgt + 'px';
+    beam.style.left = (cx - w / 2) + 'px'; beam.style.top = (BEAM.cy - hgt / 2) + 'px';
+    beam.style.background = `linear-gradient(90deg, rgba(${col},0) 0%, rgba(${col},1) ${(18 * (1 - pGather)).toFixed(2)}%, rgba(${col},1) ${(100 - 18 * (1 - pGather)).toFixed(2)}%, rgba(${col},0) 100%)`;
+    beam.style.opacity = String(beamAlpha);
+    const glowAmt = 0.7 * pOpen * (1 - INOUT(prog(t, L.mark_in + 0.3, 0.9)));
+    bglow.style.visibility = glowAmt > 0.001 ? 'visible' : 'hidden';
+    bglow.style.width = (w * 1.1 + 60) + 'px'; bglow.style.height = '46px';
+    bglow.style.left = (cx - (w * 1.1 + 60) / 2) + 'px'; bglow.style.top = (BEAM.cy - 23) + 'px';
+    bglow.style.background = `rgba(${col},0.55)`;
+    bglow.style.opacity = String(glowAmt);
+    // the real line of light (exact rect) takes over as the beam lands
+    const lineRect = document.getElementById('lineRect');
+    lineRect.style.opacity = String(prog(t, L.mark_in + 0.47, 0.06));
+    // 3 · the blades resolve around the line
+    const pb = OUT(prog(t, L.mark_in + 0.2, 0.75));
+    for (const [id, dy] of [['mB1', 1], ['mB2', -1]]) {
+      const el = document.getElementById(id);
+      el.style.opacity = String(pb);
+      el.style.filter = pb < 1 ? `blur(${((1 - pb) * 1.4).toFixed(3)}px)` : '';
+      el.style.transform = `translate3d(0, ${((1 - pb) * 1.6 * dy).toFixed(3)}px, 0)`;
+    }
+    // 4 · the wordmark, then the descriptor
+    const pw = OUT(prog(t, L.word_in, 0.8));
+    const ww = document.getElementById('wWord');
+    ww.style.transform = `translate3d(0, ${((1 - pw) * 105).toFixed(2)}%, 0)`;
+    ww.style.opacity = String(cl(pw * 1.5));
+    const ps = OUT(prog(t, L.sub_in, 0.7));
+    const s = document.getElementById('wSub');
+    s.style.opacity = String(ps);
+    s.style.transform = `translate3d(${((1 - ps) * -6).toFixed(2)}px, 0, 0)`;
+    // 5 · a champagne reflection crosses the lockup once, then the logo holds, exact
+    if (L.mask && t >= L.sheen[0] && t <= L.sheen[1]) {
+      const pp = GLIDE(prog(t, L.sheen[0], L.sheen[1] - L.sheen[0]));
+      const r = BEAM.lk;
+      const x = (r.left - 110) + (r.width + 220) * pp;
+      sheen.style.visibility = 'visible';
+      sheen.style.webkitMaskImage = `url(${L.mask})`;
+      const b = sheen.querySelector('.band');
+      b.style.transform = `translate3d(${(x - 70).toFixed(2)}px, 0, 0) skewX(-22deg)`;
+      b.style.transformOrigin = `70px ${(r.top + r.height / 2).toFixed(1)}px`;
+      sheen.style.opacity = String(0.8 * Math.sin(Math.PI * cl(pp)));
+    }
+  };
+</script>
+</body>
+</html>

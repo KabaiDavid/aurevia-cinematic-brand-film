@@ -1,0 +1,233 @@
+{
+ "_about": "Master timeline for FIRST IMPRESSIONS ARE EVERYTHING. Every renderer (Blender, web capture, showcase, type, audio, finish) reads this file. Times in seconds; frame = round(t * fps). 120 BPM: one beat = 0.5 s = 15 frames, one bar = 2 s.",
+ "title": "AUREVIA — FIRST IMPRESSIONS ARE EVERYTHING.",
+ "fps": 30,
+ "duration": 30.0,
+ "width": 2160,
+ "height": 3840,
+ "deliver": {
+  "reels": [
+   1080,
+   1920
+  ]
+ },
+ "cg_render": {
+  "width": 1080,
+  "height": 1920
+ },
+ "tempo_bpm": 120,
+ "scenes": [
+  {
+   "id": "S01",
+   "name": "THE OPENING",
+   "start": 0.0,
+   "end": 4.0
+  },
+  {
+   "id": "S02",
+   "name": "THE EMOTION",
+   "start": 4.0,
+   "end": 9.0
+  },
+  {
+   "id": "S03",
+   "name": "THE DIGITAL EXPERIENCE",
+   "start": 9.0,
+   "end": 17.0
+  },
+  {
+   "id": "S04",
+   "name": "THE IMPACT",
+   "start": 17.0,
+   "end": 24.0
+  },
+  {
+   "id": "S05",
+   "name": "THE BRAND STATEMENT",
+   "start": 24.0,
+   "end": 27.0
+  },
+  {
+   "id": "S06",
+   "name": "FINAL BRAND REVEAL",
+   "start": 27.0,
+   "end": 30.0
+  }
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "src": "cg_city",
+   "start": 0.0,
+   "end": 4.0,
+   "what": "Golden-hour city: push between glass towers toward the restaurant floor of one tower; the sun's reflection fills the lens at the cut"
+  },
+  {
+   "id": "S02",
+   "src": "cg_restaurant",
+   "start": 4.0,
+   "end": 9.0,
+   "what": "Inside: lateral track along window tables at sunset; a dark column wipes the frame at 9.0"
+  },
+  {
+   "id": "S03-A",
+   "src": "web",
+   "site": "varanese_desktop",
+   "start": 9.0,
+   "end": 11.0
+  },
+  {
+   "id": "S03-B",
+   "src": "web",
+   "site": "havana_mobile",
+   "start": 11.0,
+   "end": 12.5
+  },
+  {
+   "id": "S03-C",
+   "src": "web",
+   "site": "seviche_desktop+seviche_mobile",
+   "start": 12.5,
+   "end": 14.0
+  },
+  {
+   "id": "S03-D",
+   "src": "web",
+   "site": "bucks_mobile",
+   "start": 14.0,
+   "end": 15.5
+  },
+  {
+   "id": "S03-E",
+   "src": "web",
+   "site": "wildswann_desktop",
+   "start": 15.5,
+   "end": 17.0
+  },
+  {
+   "id": "S04-A",
+   "src": "cg_devices",
+   "device": "laptop",
+   "site": "bucks_desktop",
+   "start": 17.0,
+   "end": 19.0
+  },
+  {
+   "id": "S04-B",
+   "src": "cg_devices",
+   "device": "phone",
+   "site": "havana_mobile_menu",
+   "start": 19.0,
+   "end": 20.5
+  },
+  {
+   "id": "S04-C",
+   "src": "cg_devices",
+   "device": "laptop",
+   "site": "nm_desktop",
+   "start": 20.5,
+   "end": 22.0
+  },
+  {
+   "id": "S04-D",
+   "src": "cg_devices",
+   "device": "phone+laptop",
+   "site": "seviche_mobile+wildswann_desktop",
+   "start": 22.0,
+   "end": 24.0
+  },
+  {
+   "id": "S05",
+   "src": "type",
+   "start": 24.0,
+   "end": 27.0
+  },
+  {
+   "id": "S06",
+   "src": "logo",
+   "start": 27.0,
+   "end": 30.0
+  }
+ ],
+ "supers": [
+  {
+   "id": "T1",
+   "lines": [
+    "FIRST IMPRESSIONS",
+    "MATTER."
+   ],
+   "in": 0.55,
+   "out": 3.55
+  },
+  {
+   "id": "T2",
+   "lines": [
+    "YOUR BRAND",
+    "DESERVES MORE."
+   ],
+   "in": 5.1,
+   "out": 8.45
+  },
+  {
+   "id": "T3",
+   "lines": [
+    "DESIGNED TO",
+    "STAND OUT."
+   ],
+   "in": 9.45,
+   "out": 12.35
+  },
+  {
+   "id": "T4",
+   "lines": [
+    "BUILT TO MAKE",
+    "AN IMPACT."
+   ],
+   "in": 17.45,
+   "out": 21.85
+  },
+  {
+   "id": "T5",
+   "lines": [
+    "FIRST IMPRESSIONS",
+    "ARE EVERYTHING."
+   ],
+   "in": 24.35,
+   "out": 26.7
+  },
+  {
+   "id": "T6",
+   "lines": [
+    "BEYOND THE EXPECTED."
+   ],
+   "in": 28.4,
+   "out": 30.0
+  }
+ ],
+ "logo": {
+  "line_in": 27.0,
+  "mark_in": 27.5,
+  "word_in": 27.95,
+  "sub_in": 28.2,
+  "sheen": [
+   29.0,
+   29.7
+  ],
+  "_note": "27.0 a warm line of light opens on the hit; 27.45–28.0 it gathers into the mark and becomes the logo's own #3b7bff line (the exact rect takes over at 28.0); blades 27.7, wordmark 27.95, descriptor 28.2; a champagne reflection crosses 29.0–29.7; the lockup holds, exact, to 30.0."
+ },
+ "hits": [
+  0.0,
+  4.0,
+  9.0,
+  11.0,
+  12.5,
+  14.0,
+  15.5,
+  17.0,
+  19.0,
+  20.5,
+  22.0,
+  24.0,
+  27.0
+ ]
+}
