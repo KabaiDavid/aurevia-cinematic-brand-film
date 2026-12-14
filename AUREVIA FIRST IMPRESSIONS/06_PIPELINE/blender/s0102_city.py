@@ -589,7 +589,7 @@ def build_t0():
 def build_restaurant(dark, bronze):
     hw = T0_HALF
     z0 = REST_Z
-    floor_m = mat_simple('RestFloor', (0.035, 0.03, 0.027), 0.18, coat=1.0)
+    floor_m = mat_simple('RestFloor', (0.035, 0.03, 0.027), 0.36, coat=0.2)
     ceil_m = mat_simple('RestCeil', (0.05, 0.04, 0.032), 0.6)
     walnut = mat_walnut()
     linen = mat_simple('Linen', (0.80, 0.77, 0.71), 0.75, sheen=0.4)
@@ -763,9 +763,8 @@ def cam_s02():
     hw = T0_HALF
     z = REST_Z + 1.24
     ys = -hw + 3.62
-    x0, x1 = -14.4, -10.5
-    yaw = math.radians(52.0)
-    look = Vector((math.sin(yaw), -math.cos(yaw), -0.16)).normalized()
+    x0, x1 = -14.4, -13.1           # a slow push: the set table stays the subject while focus racks out to the city
+    yaw0, yaw1 = math.radians(52.0), math.radians(45.0)
     fs = list(C.frames(4.0, 9.0))
     last = fs[-1] + 3
     for f in range(fs[0], last + 1):
@@ -773,6 +772,8 @@ def cam_s02():
         k = 0.45 * t + 0.55 * C.ease_in_out_cubic(min(t, 1.0)) if t <= 1 else 1 + (t - 1) * 0.9
         x = x0 + (x1 - x0) * k
         cam.location = (x, ys - 0.25 * k, z - 0.05 * k)
+        yaw = yaw0 + (yaw1 - yaw0) * min(k, 1.05)
+        look = Vector((math.sin(yaw), -math.cos(yaw), -0.16)).normalized()
         C.look_at(cam, cam.location + look * 10.0)
         fd = 1.75 + (5.6 - 1.75) * C.smoothstep(0.10, 0.50, t)
         cam.data.dof.focus_distance = fd
