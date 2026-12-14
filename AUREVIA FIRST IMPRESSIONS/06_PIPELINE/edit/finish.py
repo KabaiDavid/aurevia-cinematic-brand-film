@@ -15,9 +15,11 @@ and logo are composited on top, fine grain glues it together, and the frames are
 straight into the encoder. Picture and sound come from the same timeline.
 
 usage: python3 edit/finish.py [preview=f,f,...] [textless] | stills | cover | layers | scenes | layback
-  (no args) 01_FINAL_EXPORTS/AUREVIA_FIRST_IMPRESSIONS_30s_MASTER_2160x3840_H264.mp4
-            01_FINAL_EXPORTS/AUREVIA_FIRST_IMPRESSIONS_30s_TEXTLESS_2160x3840_H264.mp4
+  (no args) work/mezzanine/…_MASTER/TEXTLESS_2160x3840_H264_mezzanine.mp4 (CRF 14), then from them:
             01_FINAL_EXPORTS/AUREVIA_FIRST_IMPRESSIONS_30s_REELS_1080x1920_H264.mp4
+            01_FINAL_EXPORTS/AUREVIA_FIRST_IMPRESSIONS_30s_MASTER_2160x3840_H265.mp4
+            01_FINAL_EXPORTS/AUREVIA_FIRST_IMPRESSIONS_30s_TEXTLESS_2160x3840_H265.mp4
+  deliver   only the two 4K H.265 files, from the mezzanine
   preview=  finished JPGs of those frames to work/finish_preview/ (add 'textless' for the clean picture)
   stills    textless key stills to 03_SCENE_ASSETS/stills/
   cover     the Reels cover / thumbnail to 07_SOCIAL/
@@ -45,8 +47,10 @@ W, H = 2160, 3840
 EXPORTS = os.path.join(ROOT, '01_FINAL_EXPORTS')
 AUDIO_MIX = os.path.join(ROOT, '02_AUDIO', 'FIRST_IMPRESSIONS_30s_MIX_48k24.wav')
 NAME = 'AUREVIA_FIRST_IMPRESSIONS'
-OUT_FULL = f'{NAME}_30s_MASTER_2160x3840_H264.mp4'
-OUT_CLEAN = f'{NAME}_30s_TEXTLESS_2160x3840_H264.mp4'
+MEZZ = os.path.join(WORK, 'mezzanine')   # CRF-14 H.264 masters (~60 Mbit/s): the source of every delivery file
+OUT_FULL = f'{NAME}_30s_MASTER_2160x3840_H264_mezzanine.mp4'
+OUT_CLEAN = f'{NAME}_30s_TEXTLESS_2160x3840_H264_mezzanine.mp4'
+DELIVER_4K = {OUT_FULL: f'{NAME}_30s_MASTER_2160x3840_H265.mp4', OUT_CLEAN: f'{NAME}_30s_TEXTLESS_2160x3840_H265.mp4'}
 OUT_REELS = f'{NAME}_30s_REELS_1080x1920_H264.mp4'
 
 
@@ -259,9 +263,26 @@ def to16(img):
     return np.round(np.clip(img, 0, 1) * 65535.0).astype('<u2').tobytes()
 
 
+def deliver_4k():
+    """The 4K deliverables: HEVC Main10 at ~22 Mbit/s from the mezzanine (each file stays under 100 MB)."""
+    for src, dst in DELIVER_4K.items():
+        out = os.path.join(EXPORTS, dst)
+        cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', os.path.join(MEZZ, src), '-i', AUDIO_MIX,
+               '-map', '0:v', '-map', '1:a', '-vf', 'format=yuv420p10le',
+               '-c:v', 'libx265', '-preset', 'slow', '-profile:v', 'main10',
+               '-x265-params', 'crf=16:vbv-maxrate=22000:vbv-bufsize=44000:aq-mode=3:keyint=30:min-keyint=1:'
+                               'colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited:log-level=error',
+               '-tag:v', 'hvc1', *COLOR, '-c:a', 'aac', '-b:a', AAC_MASTER, '-ar', '48000', '-movflags', '+faststart',
+               out + '.part.mp4']
+        subprocess.run(cmd, check=True)
+        os.replace(out + '.part.mp4', out)
+        print('wrote', out, flush=True)
+
+
 def encode():
     os.makedirs(EXPORTS, exist_ok=True)
-    full, clean = os.path.join(EXPORTS, OUT_FULL), os.path.join(EXPORTS, OUT_CLEAN)
+    os.makedirs(MEZZ, exist_ok=True)
+    full, clean = os.path.join(MEZZ, OUT_FULL), os.path.join(MEZZ, OUT_CLEAN)
     pf, pc = x264_4k(full + '.part.mp4', N), x264_4k(clean + '.part.mp4', N)
     t0 = time.time()
     for f in range(N):
@@ -278,15 +299,17 @@ def encode():
         print('wrote', path, flush=True)
     reels(full, os.path.join(EXPORTS, OUT_REELS))
     print('wrote', os.path.join(EXPORTS, OUT_REELS), flush=True)
+    deliver_4k()
 
 
 def layback():
-    for name in (OUT_FULL, OUT_CLEAN, OUT_REELS):
+    """The current mix onto the delivery files; the picture streams are copied bit for bit."""
+    for name in list(DELIVER_4K.values()) + [OUT_REELS]:
         path = os.path.join(EXPORTS, name)
         cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', path, '-i', AUDIO_MIX,
-               '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac',
-               '-b:a', AAC_REELS if name == OUT_REELS else AAC_MASTER, '-ar', '48000', '-movflags', '+faststart',
-               path + '.part.mp4']
+               '-map', '0:v', '-map', '1:a', '-c:v', 'copy', *(['-tag:v', 'hvc1'] if name.endswith('_H265.mp4') else []),
+               '-c:a', 'aac', '-b:a', AAC_REELS if name == OUT_REELS else AAC_MASTER, '-ar', '48000',
+               '-movflags', '+faststart', path + '.part.mp4']
         subprocess.run(cmd, check=True)
         os.replace(path + '.part.mp4', path)
         print('laid back', path, flush=True)
@@ -358,7 +381,7 @@ def scenes():
         tag = (sid + ('_' + nm.upper().replace(' ', '_').replace('—', '').replace('/', '') if nm else ''))[:60]
         for src, kind in ((OUT_FULL, 'WITH_TYPE'), (OUT_CLEAN, 'TEXTLESS')):
             dst = os.path.join(out, f'{tag}_{kind}_1080x1920_H264.mp4')
-            subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', os.path.join(EXPORTS, src),
+            subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', os.path.join(MEZZ, src),
                             '-vf', f'trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos',
                             '-af', f'atrim=start={a / FPS}:end={b / FPS},asetpts=PTS-STARTPTS',
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', *COLOR,
@@ -396,6 +419,8 @@ def main():
         return scenes()
     if 'layback' in args:
         return layback()
+    if 'deliver' in args:
+        return deliver_4k()
     if 'stills' in args:
         return stills()
     cv = next((a for a in args if a.startswith('cover')), None)

@@ -19,8 +19,8 @@ ROOT = os.path.dirname(PIPE)
 EXPORTS = os.path.join(ROOT, '01_FINAL_EXPORTS')
 QC = os.path.join(ROOT, '05_PRODUCTION_DOCS', 'qc')
 NAME = 'AUREVIA_FIRST_IMPRESSIONS'
-FILES = {'reels': f'{NAME}_30s_REELS_1080x1920_H264.mp4', 'master': f'{NAME}_30s_MASTER_2160x3840_H264.mp4',
-         'textless': f'{NAME}_30s_TEXTLESS_2160x3840_H264.mp4'}
+FILES = {'reels': f'{NAME}_30s_REELS_1080x1920_H264.mp4', 'master': f'{NAME}_30s_MASTER_2160x3840_H265.mp4',
+         'textless': f'{NAME}_30s_TEXTLESS_2160x3840_H265.mp4'}
 
 
 def probe(path):
@@ -77,7 +77,8 @@ def logo_check(path, out):
     ys, xs = np.where(a[..., 0] > 0.02)
     y0, y1, x0, x1 = ys.min() - 20, ys.max() + 20, xs.min() - 20, xs.max() + 20
     crop = img[y0:y1, x0:x1]
-    bg = cv2.GaussianBlur(crop, (0, 0), 25)   # the background as the film has it (grain averaged out)
+    clear = cv2.dilate((a[y0:y1, x0:x1, 0] > 0.004).astype(np.uint8), np.ones((31, 31), np.uint8)) == 0
+    bg = np.median(crop[clear], axis=0)[None, None, :]   # the film's own background, sampled away from the logo
     comp = ref[y0:y1, x0:x1, :3] * a[y0:y1, x0:x1] + bg * (1 - a[y0:y1, x0:x1])
     m = a[y0:y1, x0:x1, 0] > 0.5
     diff = np.abs(cv2.GaussianBlur(crop, (0, 0), 1.2) - cv2.GaussianBlur(comp, (0, 0), 1.2))[m]
@@ -96,6 +97,8 @@ def main():
     reels = os.path.join(EXPORTS, FILES['reels'])
     contact_sheet(reels, os.path.join(QC, 'CONTACT_SHEET_30s_REELS.jpg'))
     rep['logo_check'] = logo_check(os.path.join(EXPORTS, FILES['textless']), os.path.join(QC, 'logo_check.png'))
+    rep['logo_check']['note'] = ('last frame of the delivered textless 4K file vs the lockup rendered from Logo.tsx, composited on the '
+                                 "film's background; differences are film grain and 4:2:0 chroma on the 2-px-high blue line")
     json.dump(rep, open(os.path.join(QC, 'qc_report.json'), 'w'), indent=1)
     print(json.dumps(rep, indent=1))
 
